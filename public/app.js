@@ -700,7 +700,7 @@ function sim() {
     : `* Valor base sem a taxa da maquininha. ${cfg().installmentNote || ""}`;
   let msg;
   if (sMode === "debit") {
-    const dr = cfg().debitRate ?? 1.1, tot = p.price * (1 + dr / 100);
+    const dr = cfg().debitRate ?? 1.98, tot = p.price * (1 + dr / 100);
     $("#sLbl").textContent = "Valor no débito"; $("#sBig").innerHTML = `R$ ${brl(tot).replace(/,(\d\d)$/, "<small>,$1</small>")}`; $("#sSub").textContent = `à vista no cartão de débito (taxa ${String(dr).replace(".", ",")}%)`;
     $("#sRows").innerHTML = `<div><span>Valor à vista</span><b>R$ ${brl(p.price)}</b></div><div><span>Taxa débito</span><b>${String(dr).replace(".", ",")}%</b></div><div><span>Total</span><b>R$ ${brl(tot)}</b></div>`;
     const fullN = pName(p);
