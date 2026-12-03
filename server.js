@@ -311,7 +311,7 @@ const live = () => catalog.products.filter(p => p.active !== false);
 const label = { ele: "Elétricas", semi: "Semi-novos", off: "Off-road", shineray: "Shineray L1MA Motors" };
 const status = p => p.stock === 0 ? "esgotado" : p.stock != null && p.stock <= (config.lowStockThreshold ?? 2) ? `últimas ${p.stock} unidades` : "disponível";
 const priceTxt = p => p.price ? brl(p.price) + (p.oldPrice ? ` (antes ${brl(p.oldPrice)})` : "") : "preço sob consulta";
-function parcela(v, n) { const r = config.installmentRates?.[n - 1]; return r != null ? (v / (1 - r / 100)) / n : v / n; }
+function parcela(v, n) { const f = config.installmentFactors?.[n - 1]; if (f != null) return (v * f) / n; const r = config.installmentRates?.[n - 1]; return r != null ? (v / (1 - r / 100)) / n : v / n; }
 
 function localAI(msg) {
   const m = norm(msg), L = live();

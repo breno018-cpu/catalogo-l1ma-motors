@@ -56,7 +56,8 @@ const isOut = p => p.stock === 0;
 const isLow = p => p.stock != null && p.stock > 0 && p.stock <= (cfg().lowStockThreshold ?? 2);
 const maxN = () => cfg().maxInstallments || 21;
 const rate = n => cfg().installmentRates?.[n - 1];
-const parc = (v, n) => { const r = rate(n); return r != null ? (v / (1 - r / 100)) / n : v / n; };
+const factor = n => cfg().installmentFactors?.[n - 1];
+const parc = (v, n) => { const f = factor(n); if (f != null) return (v * f) / n; const r = rate(n); return r != null ? (v / (1 - r / 100)) / n : v / n; };
 const hasRates = () => Array.isArray(cfg().installmentRates);
 const wa = m => `https://wa.me/${(cfg().whatsapp || "").replace(/\D/g, "")}?text=${encodeURIComponent(m)}`;
 const GEN = "Olá! Vim pelo catálogo da L1MA Motors e gostaria de mais informações.";
@@ -700,7 +701,7 @@ function sim() {
     : `* Valor base sem a taxa da maquininha. ${cfg().installmentNote || ""}`;
   let msg;
   if (sMode === "debit") {
-    const dr = cfg().debitRate ?? 1.98, tot = p.price / (1 - dr / 100);
+    const dr = cfg().debitRate ?? 1.98, df = cfg().debitFactor, tot = df != null ? p.price * df : p.price / (1 - dr / 100);
     $("#sLbl").textContent = "Valor no débito"; $("#sBig").innerHTML = `R$ ${brl(tot).replace(/,(\d\d)$/, "<small>,$1</small>")}`; $("#sSub").textContent = `à vista no cartão de débito (taxa ${String(dr).replace(".", ",")}%)`;
     $("#sRows").innerHTML = `<div><span>Valor à vista</span><b>R$ ${brl(p.price)}</b></div><div><span>Taxa débito</span><b>${String(dr).replace(".", ",")}%</b></div><div><span>Total</span><b>R$ ${brl(tot)}</b></div>`;
     const fullN = pName(p);

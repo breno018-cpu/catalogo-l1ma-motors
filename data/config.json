@@ -32,5 +32,29 @@
     "title": "Inauguração Oficial L1MA Motors",
     "text": "Todas as motos com R$ 1.000 de desconto especial de abertura da nova loja!"
   },
-  "debitRate": 1.98
+  "debitRate": 1.98,
+  "debitFactor": 1.0202,
+  "installmentFactors": [
+    1.036269,
+    1.048438,
+    1.055743,
+    1.063151,
+    1.070664,
+    1.078283,
+    1.088021,
+    1.09589,
+    1.103875,
+    1.111976,
+    1.120197,
+    1.128541,
+    1.13701,
+    1.145607,
+    1.154335,
+    1.163196,
+    1.172196,
+    1.181335,
+    1.190618,
+    1.200048,
+    1.209629
+  ]
 }
