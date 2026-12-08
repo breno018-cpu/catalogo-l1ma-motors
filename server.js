@@ -311,7 +311,18 @@ const live = () => catalog.products.filter(p => p.active !== false);
 const label = { ele: "Elétricas", semi: "Semi-novos", off: "Off-road", shineray: "Shineray L1MA Motors" };
 const status = p => p.stock === 0 ? "esgotado" : p.stock != null && p.stock <= (config.lowStockThreshold ?? 2) ? `últimas ${p.stock} unidades` : "disponível";
 const priceTxt = p => p.price ? brl(p.price) + (p.oldPrice ? ` (antes ${brl(p.oldPrice)})` : "") : "preço sob consulta";
-function parcela(v, n) { const f = config.installmentFactors?.[n - 1]; if (f != null) return (v * f) / n; const r = config.installmentRates?.[n - 1]; return r != null ? (v / (1 - r / 100)) / n : v / n; }
+function parcela(v, n) {
+  if (config.monthlyInterestRate != null) {
+    const i = config.monthlyInterestRate / 100;
+    return v * (i / (1 - Math.pow(1 + i, -n)));
+  }
+  const pf = config.installmentPriceFactors?.[n - 1];
+  if (pf != null) return v * pf;
+  const f = config.installmentFactors?.[n - 1];
+  if (f != null) return (v * f) / n;
+  const r = config.installmentRates?.[n - 1];
+  return r != null ? (v / (1 - r / 100)) / n : v / n;
+}
 
 function localAI(msg) {
   const m = norm(msg), L = live();
@@ -323,7 +334,7 @@ function localAI(msg) {
   if (/^(oi|ola|bom dia|boa tarde|boa noite|eai|hey)/.test(m)) return { text: "Olá! Sou a **L1MA IA**, assistente da L1MA Motors. Posso te mostrar modelos, preços, estoque, promoções e simular parcelas. O que você procura?", suggest: ["Mais barata", "Promoções", "Off-road", "Simular 12x Passion"] };
   if (hit.length && n) {
     const p = hit[0]; if (!p.price) return { text: `A ${p.brand} ${p.name} está com preço sob consulta. Fale com um consultor no WhatsApp.`, cards: [p.id] };
-    const k = Math.min(+n, config.maxInstallments || 21);
+    const k = Math.min(+n, config.maxInstallments || 36);
     const v = parcela(p.price, k); const fee = config.installmentRates ? "com taxa da maquininha inclusa (estimativa)" : "valor base, sem a taxa da maquininha — o acréscimo é confirmado na loja";
     return { text: `**${p.brand} ${p.name}** — ${brl(p.price)} à vista.\nEm **${k}x**: ${brl(v)} por mês (${fee}).`, cards: [p.id], suggest: ["Simular 21x " + p.name, "Tem estoque?"] };
   }
@@ -357,16 +368,16 @@ function localAI(msg) {
     const p = hit[0];
     return { text: `**${p.brand} ${p.name}** — ${priceTxt(p)} · ${status(p)}\n${p.desc}\n\n` + p.specs.map(s => `• ${s[1]}: ${s[0]}`).join("\n"), cards: [p.id], suggest: [`Simular 12x ${p.name}`, "Falar com consultor"] };
   }
-  if (/parcel|cartao|vezes|financ|simul/.test(m)) return { text: `Parcelamos em até ${config.maxInstallments || 21}x no cartão (com acréscimo da taxa da maquininha). Diga o modelo e as parcelas, ex.: "12x Passion".`, suggest: ["12x Passion", "21x Toky01"] };
+  if (/parcel|cartao|vezes|financ|simul/.test(m)) return { text: `Parcelamos em até ${config.maxInstallments || 36}x no cartão (com acréscimo da taxa da maquininha). Diga o modelo e as parcelas, ex.: "12x Passion".`, suggest: ["12x Passion", "36x Toky01"] };
   if (/whats|contato|telefone|endereco|loja|atendente|consultor|humano/.test(m)) return { text: "Claro! Toque em **Falar no WhatsApp** que um consultor da L1MA te atende.", action: "whatsapp" };
   return { text: "Posso ajudar com modelos, preços, estoque, promoções e simulação de parcelas. Experimente perguntar: \"qual a mais barata?\" ou \"12x Toky01\".", suggest: ["Mais barata", "Off-road", "Promoções"] };
 }
 
 async function geminiAI(msg, history) {
-  const ctx = live().map(p => ({ id: p.id, categoria: label[p.cat], tipo: p.sub, marca: p.brand, nome: p.name, preco: p.price, precoAnterior: p.oldPrice, promo: p.promo, status: status(p), parcelavel21x: p.installments, specs: p.specs, destaques: p.feat }));
+  const ctx = live().map(p => ({ id: p.id, categoria: label[p.cat], tipo: p.sub, marca: p.brand, nome: p.name, preco: p.price, precoAnterior: p.oldPrice, promo: p.promo, status: status(p), parcelavel: p.installments, specs: p.specs, destaques: p.feat }));
   const sys = `Você é a "L1MA IA", assistente de vendas da concessionária L1MA Motors Multimarcas. Responda em português do Brasil, de forma curta, simpática e vendedora.
 Use SOMENTE os dados abaixo (atualizados em tempo real pelo sistema da loja). Nunca invente preços, estoque, garantias ou especificações. Se não souber, oriente a falar com um consultor no WhatsApp.
-Parcelamento: até ${config.maxInstallments || 21}x no cartão com acréscimo da taxa da maquininha${config.installmentRates ? "; taxas (% por nº de parcelas, 1x..): " + JSON.stringify(config.installmentRates) : " (taxas não informadas: mostre o valor base dividido e avise que há acréscimo)"}.
+Parcelamento: até ${config.maxInstallments || 36}x no cartão com taxa mensal de ${config.monthlyInterestRate ?? 2.3}% a.m. (Tabela Price: Fator = i / (1 - (1 + i)^-n)).
 Campanha: ${JSON.stringify(config.campaign)}.
 CATÁLOGO: ${JSON.stringify(ctx)}
 No final, se citar modelos, adicione uma linha "CARDS: id1,id2".`;
@@ -428,7 +439,7 @@ function renderIndexHtml(req, modelId) {
     const oldPriceStr = prod.oldPrice && prod.oldPrice > prod.price ? ` (De R$ ${prod.oldPrice.toLocaleString("pt-BR")},00)` : "";
     title = `${fullModel} — ${priceStr}${oldPriceStr} | L1MA Motors`;
 
-    const parcelas = prod.installments ? ` | Em até ${config.maxInstallments || 21}x no cartão` : "";
+    const parcelas = prod.installments ? ` | Em até ${config.maxInstallments || 36}x no cartão` : "";
     const specsHighlight = prod.specs?.slice(0, 2).map(s => `${s[1]}: ${s[0]}`).join(" • ");
     const introDesc = clean(prod.desc || "Confira fotos oficiais, ficha técnica e simulação de parcelas na L1MA Motors.");
     desc = clean(`${priceStr}${parcelas}${specsHighlight ? ` • ${specsHighlight}` : ""}. ${introDesc}`).slice(0, 250);
@@ -458,7 +469,7 @@ function renderIndexHtml(req, modelId) {
       : `${proto}://${host}/?m=${encodeURIComponent(prod.id)}`;
   } else {
     title = "L1MA Motors Multimarcas | Catálogo Oficial";
-    desc = "Linha completa de motos elétricas, semi-novos e off-road. Pronta entrega e parcelamento em até 21x no cartão. Simule suas parcelas online!";
+    desc = `Linha completa de motos elétricas, semi-novos e off-road. Pronta entrega e parcelamento em até ${config.maxInstallments || 36}x no cartão. Simule suas parcelas online!`;
     img = `${proto}://${host}/assets/passion-0.jpg`;
     pageUrl = `${proto}://${host}/`;
   }
