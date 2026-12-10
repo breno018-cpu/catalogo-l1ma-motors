@@ -54,7 +54,7 @@ const byId = id => {
 };
 const isOut = p => p.stock === 0;
 const isLow = p => p.stock != null && p.stock > 0 && p.stock <= (cfg().lowStockThreshold ?? 2);
-const maxN = () => cfg().maxInstallments || 36;
+const maxN = () => cfg().maxInstallments || 21;
 const rate = n => cfg().installmentRates?.[n - 1];
 const factor = n => cfg().installmentFactors?.[n - 1];
 const parc = (v, n) => {
@@ -731,7 +731,7 @@ function sim() {
     $("#sSub").textContent = ent ? `com entrada de R$ ${brl(ent)}` : "sem entrada, no cartão de crédito";
     $("#sRows").innerHTML = `<div><span>Valor à vista</span><b>R$ ${brl(p.price)}</b></div><div><span>Entrada</span><b>R$ ${brl(ent)}</b></div><div><span>Saldo no cartão</span><b>R$ ${brl(rest)}</b></div>
       ${cfg().monthlyInterestRate != null ? `<div><span>Taxa (${n}x)</span><b>${Number(cfg().monthlyInterestRate).toFixed(2).replace(".", ",")}% a.m.</b></div>` : hasRates() ? `<div><span>Taxa (${n}x)</span><b>${String(rate(n)).replace(".", ",")}%</b></div>` : `<div><span>Taxa da maquininha</span><b>a confirmar</b></div>`}<div><span>Total ${hasRates() ? "estimado" : "base"}</span><b>R$ ${brl(tot)}</b></div>`;
-    $("#sQuick").innerHTML = [6, 12, 18, 24, 30, 36].filter(k => k <= maxN()).map(k => `<button class="${k === n ? "on" : ""}" data-k="${k}">${k}x R$ ${brl(parc(rest, k))}</button>`).join("");
+    $("#sQuick").innerHTML = [3, 6, 10, 12, 18, 21].filter(k => k <= maxN()).map(k => `<button class="${k === n ? "on" : ""}" data-k="${k}">${k}x R$ ${brl(parc(rest, k))}</button>`).join("");
     msg = `Olá! Simulei no catálogo a ${fullN} (R$ ${brl0(p.price)},00): entrada de R$ ${brl(ent)} + ${n}x no cartão. Pode me passar o valor final com a taxa?`;
   }
   $("#sWa").href = wa(msg);

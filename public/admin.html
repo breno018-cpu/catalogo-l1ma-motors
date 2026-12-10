@@ -91,7 +91,7 @@ function render(){
   <td><div class="row"><input class="p" type="number" value="${p.resalePrice??""}" placeholder="consulta" id="rp-${p.id}"><button class="g" onclick="send({action:'resale',id:'${p.id}',resalePrice:$('#rp-${p.id}').value===''?null:+$('#rp-${p.id}').value})">OK</button></div></td>
   <td><div class="row"><input class="p" value="${p.promo?.label||""}" placeholder="ex.: 10% OFF" id="pr-${p.id}"><button class="y" onclick="send({action:'promo',id:'${p.id}',promo:$('#pr-${p.id}').value?{label:$('#pr-${p.id}').value}:null})">OK</button></div></td>
   <td><div class="row"><button class="o" onclick="send({action:'active',id:'${p.id}',value:${p.active===false}})">${p.active===false?"Reativar":"Ocultar"}</button><button class="r" onclick="confirm('Remover ${p.name} definitivamente?')&&send({action:'remove',id:'${p.id}'})">Remover</button></div></td></tr>`).join("");
- $("#cfW").value=c.whatsapp||"";$("#cfL").value=c.lowStockThreshold??2;$("#cfM").value=c.maxInstallments||36;$("#cfR").value=(c.installmentRates||[]).join(",");
+ $("#cfW").value=c.whatsapp||"";$("#cfL").value=c.lowStockThreshold??2;$("#cfM").value=c.maxInstallments||21;$("#cfR").value=(c.installmentRates||[]).join(",");
 }
 function saveCfg(){const r=$("#cfR").value.trim();send({action:"config",config:{whatsapp:$("#cfW").value.replace(/\D/g,""),lowStockThreshold:+$("#cfL").value,maxInstallments:+$("#cfM").value,installmentRates:r?r.split(",").map(Number):null}})}
 function campaign(){if(!$("#cpT").value)return alert("Informe o título");send({action:"campaign",campaign:{title:$("#cpT").value,text:$("#cpX").value,until:$("#cpU").value?new Date($("#cpU").value).toISOString():null}})}

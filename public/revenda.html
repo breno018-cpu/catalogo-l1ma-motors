@@ -151,7 +151,7 @@ tbody tr:hover{background:#fafbfd}
   <span>L1MA MOTORS MULTIMARCAS · PORTAL EXCLUSIVO PARA REVENDEDORES</span>
   <span>PEDIDO MÍNIMO: 5 MOTOS</span>
   <span>ESCALA PROGRESSIVA ATÉ 40+ UNIDADES</span>
-  <span>PARCELAMENTO EM ATÉ 36X NA TABELA PRICE</span>
+  <span>PARCELAMENTO EM ATÉ 21X NA TABELA PRICE</span>
   <span>ESTOQUE A PRONTA ENTREGA</span>
   <span>L1MA MOTORS MULTIMARCAS · PORTAL EXCLUSIVO PARA REVENDEDORES</span>
   <span>PEDIDO MÍNIMO: 5 MOTOS</span>
@@ -186,7 +186,7 @@ tbody tr:hover{background:#fafbfd}
       <div class="old">Pedido mínimo: <b>5 motos</b> (mix livre)</div>
       <div class="now" id="heroPrice">R$ 7.890</div>
      </div>
-     <div class="par"><b id="heroParc">36x de R$ 324,66</b><span>no cartão (Price 2,30% a.m.)<br>ou à vista no Pix</span></div>
+     <div class="par"><b id="heroParc">21x de R$ 477,95</b><span>no cartão (Price 2,30% a.m.)<br>ou à vista no Pix</span></div>
     </div>
     <div class="hbtns">
      <a href="#catalogo" class="btn w rp">Ver Modelos e Preços</a>
@@ -209,7 +209,7 @@ tbody tr:hover{background:#fafbfd}
  <div class="trust">
   <div><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><b>Margem de Concessionária</b><span>Comparativo direto com varejo</span></div></div>
   <div><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div><div><b>Escala até 40+ Motos</b><span>Quanto maior o lote, menor o custo</span></div></div>
-  <div><div class="ico"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div><b>Cartão até 36x ou Pix</b><span>Tabela Price 2,30% a.m. transparente</span></div></div>
+  <div><div class="ico"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div><b>Cartão até 21x ou Pix</b><span>Tabela Price 2,30% a.m. transparente</span></div></div>
   <div><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div><b>Estoque Pronta Entrega</b><span>Envio e retirada imediatos</span></div></div>
  </div>
 
@@ -229,7 +229,7 @@ tbody tr:hover{background:#fafbfd}
    <div>
     <div class="kick">LINHA MULTIMARCAS ATACADO</div>
     <h2 class="disp">Tabela de Revendedores</h2>
-    <p>Clique em qualquer moto para ver fotos, ficha técnica e tabela completa no cartão (1x a 36x).</p>
+    <p>Clique em qualquer moto para ver fotos, ficha técnica e tabela completa no cartão (1x a 21x).</p>
    </div>
    <div class="filters">
     <div class="chips" id="catTabs">
@@ -261,7 +261,7 @@ tbody tr:hover{background:#fafbfd}
        <th>Revenda (<span id="thTier">5–9 un.</span>)</th>
        <th>Sugerido Varejo</th>
        <th>Margem</th>
-       <th>Cartão 36x</th>
+       <th>Cartão 21x</th>
        <th>Pedido</th>
       </tr>
      </thead>
@@ -358,7 +358,7 @@ tbody tr:hover{background:#fafbfd}
    <button class="m-x" onclick="closeSim()">×</button>
   </div>
   <div class="mode-tabs" id="mModes">
-   <button class="on" data-mode="card">Crédito 36x</button>
+   <button class="on" data-mode="card">Crédito 21x</button>
    <button data-mode="debit">Débito</button>
    <button data-mode="pix">Pix à vista</button>
   </div>
@@ -375,14 +375,14 @@ tbody tr:hover{background:#fafbfd}
    </div>
    <div class="fld-b2b">
     <div class="fld-b2b-top"><span>Parcelas (Price 2,30% a.m.)</span><span id="mParLbl">12x</span></div>
-    <input type="range" id="mPar" min="1" max="36" step="1" value="12">
+    <input type="range" id="mPar" min="1" max="21" step="1" value="12">
     <div class="chips" id="mParChips" style="margin-top:8px">
      <button class="chip" data-n="1">1x</button>
      <button class="chip" data-n="6">6x</button>
+     <button class="chip" data-n="10">10x</button>
      <button class="chip on" data-n="12">12x</button>
      <button class="chip" data-n="18">18x</button>
-     <button class="chip" data-n="24">24x</button>
-     <button class="chip" data-n="36">36x</button>
+     <button class="chip" data-n="21">21x</button>
     </div>
    </div>
   </div>
@@ -448,7 +448,7 @@ function getWaPhone() {
   return paramTel || (DATA.config?.whatsapp || "").replace(/\D/g, "");
 }
 function waLink(msg) { return `https://wa.me/${getWaPhone()}?text=${encodeURIComponent(msg)}`; }
-function maxN() { return DATA.config?.maxInstallments || 36; }
+function maxN() { return DATA.config?.maxInstallments || 21; }
 function calcParc(val, n) {
   const mi = DATA.config?.monthlyInterestRate ?? 2.3;
   const i = mi / 100;
@@ -522,7 +522,7 @@ function renderHeroStage() {
   const best = tierPrice(cur, TIERS[4]);
   $("#heroImg").src = cur.image || cur.photos?.[0] || "/assets/foston-gtx-0.jpg";
   $("#heroPrice").innerHTML = best != null ? `<small>R$</small> ${brl0(best)}` : "Sob consulta";
-  $("#heroParc").textContent = best != null ? `36x de R$ ${brl(calcParc(best, 36))}` : "Consulte";
+  $("#heroParc").textContent = best != null ? `${maxN()}x de R$ ${brl(calcParc(best, maxN()))}` : "Consulte";
   const parts = cur.name.split(" ");
   const last = parts.pop();
   $("#heroCapName").innerHTML = `${esc(parts.join(" "))} <em>${esc(last)}</em>`;
@@ -609,7 +609,7 @@ function render() {
           <span class="bdg">${esc(CAT_LABELS[p.cat] || p.cat)}</span>
           ${p.stock === 0 ? `<span class="bdg" style="background:#d10000;color:#fff">Esgotado</span>` : ""}
         </div>
-        <div class="quick">Ver detalhes e taxas (36x)</div>
+        <div class="quick">Ver detalhes e taxas (${maxN()}x)</div>
       </div>
       <div class="bd">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
@@ -624,7 +624,7 @@ function render() {
             <div class="lbl">Revenda (${tier.short})</div>
             <div class="v">${unitVal != null ? `<small>R$</small> ${brl0(unitVal)}` : "Sob consulta"}</div>
           </div>
-          ${unitVal != null ? `<div class="inst" style="text-align:right"><b>36x</b> R$ ${brl(calcParc(unitVal, 36))}</div>` : ""}
+          ${unitVal != null ? `<div class="inst" style="text-align:right"><b>${maxN()}x</b> R$ ${brl(calcParc(unitVal, maxN()))}</div>` : ""}
         </div>
         <div class="card-b2b-actions">
           <div style="display:flex;gap:6px">
@@ -890,7 +890,7 @@ function openCompare() {
       <tr><td><b>Ápice 40+ motos</b></td>${items.map(p => `<td style="font-weight:800">${tierPrice(p, TIERS[4]) != null ? "R$ " + brl0(tierPrice(p, TIERS[4])) : "—"}</td>`).join("")}</tr>
       <tr><td><b>Sugerido Varejo</b></td>${items.map(p => `<td>${p.price ? "R$ " + brl0(p.price) : "—"}</td>`).join("")}</tr>
       <tr><td><b>Margem</b></td>${items.map(p => { const m = marginInfo(p, tierPrice(p, tier)); return `<td style="color:#16a34a;font-weight:800">${m ? `+R$ ${brl0(m.diff)} (${m.pct.toFixed(0)}%)` : "—"}</td>`; }).join("")}</tr>
-      <tr><td><b>36x Price</b></td>${items.map(p => { const u = tierPrice(p, tier); return `<td>${u != null ? "R$ " + brl(calcParc(u, 36)) : "—"}</td>`; }).join("")}</tr>
+      <tr><td><b>${maxN()}x Price</b></td>${items.map(p => { const u = tierPrice(p, tier); return `<td>${u != null ? "R$ " + brl(calcParc(u, maxN())) : "—"}</td>`; }).join("")}</tr>
     </tbody>
   </table></div>`;
   $("#extraBg").classList.add("on");
