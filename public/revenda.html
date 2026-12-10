@@ -262,7 +262,7 @@ tbody tr.is-out{opacity:.6}
 </head>
 <body>
 <div class="topbar">
-  PARCERIA B2B · <span>L1MA MOTORS MULTIMARCAS</span> · PEDIDO MÍNIMO DE <span>5 MOTOS</span> · ÁPICE DE ATACADO EM <span>40 MOTOS (-R$ 100/UN)</span>
+  PARCERIA B2B · <span>L1MA MOTORS MULTIMARCAS</span> · PEDIDO MÍNIMO DE <span>5 MOTOS</span> · ECONOMIZE ATÉ <span>R$ 400/MOTO</span> NO LOTE DE 40+ UNIDADES
 </div>
 
 <header>
@@ -297,7 +297,7 @@ tbody tr.is-out{opacity:.6}
         </div>
         <div class="kpis">
           <div class="kpi"><small>Pedido Mínimo</small><strong style="color:#ff6854">5 motos</strong></div>
-          <div class="kpi"><small>Ápice Atacado</small><strong style="color:#4ade80">40+ (-R$ 100)</strong></div>
+          <div class="kpi"><small>Ápice Atacado</small><strong style="color:#4ade80">40+ motos</strong></div>
           <div class="kpi"><small>Modelos</small><strong id="kTotal">0</strong></div>
           <div class="kpi"><small>Pronta Entrega</small><strong id="kReady">0</strong></div>
         </div>
@@ -338,7 +338,7 @@ tbody tr.is-out{opacity:.6}
       <div class="pillar">
         <div class="p-ico"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
         <h3>Desconto Progressivo</h3>
-        <p>Comece com 5 motos e reduza o custo por unidade conforme o lote cresce — chegando a -R$ 100/moto em 40+.</p>
+        <p>Comece com 5 motos e reduza o custo por unidade conforme o lote cresce — economizando até R$ 400/moto em pedidos de 40+.</p>
       </div>
       <div class="pillar">
         <div class="p-ico"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
@@ -528,17 +528,17 @@ const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": 
 const CAT_LABELS = { ele: "Elétricas", off: "Off-road", semi: "Semi-novos" };
 const MIN_ORDER = 5;
 const TIERS = [
-  { id: "t5",  min: 5,  max: 9,   delta: 300,  label: "5 a 9 motos",   short: "5–9 un.",  desc: "+R$ 300 / moto" },
-  { id: "t10", min: 10, max: 19,  delta: 200,  label: "10 a 19 motos", short: "10–19 un.", desc: "+R$ 200 / moto" },
-  { id: "t20", min: 20, max: 29,  delta: 100,  label: "20 a 29 motos", short: "20–29 un.", desc: "+R$ 100 / moto" },
-  { id: "t30", min: 30, max: 39,  delta: 0,    label: "30 a 39 motos", short: "30–39 un.", desc: "Tabela base" },
-  { id: "t40", min: 40, max: 999, delta: -100, label: "40+ motos",     short: "40+ un.",   desc: "-R$ 100 / moto", best: true }
+  { id: "t5",  min: 5,  max: 9,   delta: 300,  name: "Lote Inicial",      label: "5 a 9 motos",   short: "5–9 un.",  desc: "Pedido mínimo" },
+  { id: "t10", min: 10, max: 19,  delta: 200,  name: "Lote Expansão",     label: "10 a 19 motos", short: "10–19 un.", desc: "Economize R$ 100/un" },
+  { id: "t20", min: 20, max: 29,  delta: 100,  name: "Lote Atacado",      label: "20 a 29 motos", short: "20–29 un.", desc: "Economize R$ 200/un" },
+  { id: "t30", min: 30, max: 39,  delta: 0,    name: "Lote Distribuidor", label: "30 a 39 motos", short: "30–39 un.", desc: "Economize R$ 300/un" },
+  { id: "t40", min: 40, max: 999, delta: -100, name: "Ápice Atacado",    label: "40+ motos",     short: "40+ un.",   desc: "Economize R$ 400/un", best: true }
 ];
 
 let DATA = window.CATALOG || { products: [], config: {} };
 let curCat = "all";
 let viewMode = "vitrine";
-let previewTierId = "t30";
+let previewTierId = "t5";
 let cart = {};
 let simProd = null;
 let simMode = "card";
@@ -634,8 +634,8 @@ function renderTiers() {
   $("#tierGrid").innerHTML = TIERS.map(t => {
     const isOn = t.id === cur.id;
     return `<button class="tier-card ${t.best ? "best" : ""} ${isOn ? "on" : ""}" onclick="selectTier('${t.id}')">
-      <div class="tier-qty"><span>${t.label}</span>${t.best ? `<span class="tier-tag">Ápice</span>` : ""}</div>
-      <div class="tier-delta">${t.desc}</div>
+      <div class="tier-qty"><span>${t.label}</span>${t.best ? `<span class="tier-tag">Melhor Preço</span>` : ""}</div>
+      <div class="tier-delta" style="${!isOn && t.delta < 300 ? "color:var(--green)" : ""}">${t.desc}</div>
     </button>`;
   }).join("");
 }
@@ -800,11 +800,11 @@ function renderCart() {
     $("#cProgTxt").innerHTML = `Faltam <b style="color:#fbbf24">${missing} motos</b> para o pedido mínimo de 5 unidades`;
   } else if (nextTier) {
     const toNext = nextTier.min - units;
-    $("#cProgTxt").innerHTML = `Pedido mínimo OK! Adicione mais <b style="color:#4ade80">${toNext} ${toNext === 1 ? "moto" : "motos"}</b> para chegar em ${nextTier.label} (${nextTier.desc})`;
+    $("#cProgTxt").innerHTML = `Pedido mínimo OK! Adicione mais <b style="color:#4ade80">${toNext} ${toNext === 1 ? "moto" : "motos"}</b> para desbloquear ${nextTier.name} (${nextTier.desc})`;
   } else {
-    $("#cProgTxt").innerHTML = `<b style="color:#4ade80">ÁPICE ATINGIDO (40+ motos): -R$ 100,00 aplicado em cada unidade!</b>`;
+    $("#cProgTxt").innerHTML = `<b style="color:#4ade80">ÁPICE ATACADO ATINGIDO (40+ motos): maior desconto aplicado em todas as unidades!</b>`;
   }
-  $("#cTierTxt").textContent = `Faixa ativa: ${tier.label} (${tier.desc})`;
+  $("#cTierTxt").textContent = `${tier.name} · ${tier.label}`;
 
   $("#cUnits").innerHTML = missing > 0
     ? `<span style="color:#fbbf24">${units} / ${MIN_ORDER} (faltam ${missing})</span>`
@@ -812,7 +812,7 @@ function renderCart() {
   $("#cTotal").textContent = totalResale ? `R$ ${brl(totalResale)}` : "Sob consulta";
   $("#cProfit").textContent = `R$ ${brl(totalProfit)}`;
 
-  const msg = `Olá! Gostaria de fazer um *Pedido de Revenda (Atacado)* pela Tabela Progressiva L1MA Motors:\n*Faixa aplicada:* ${tier.label} (${tier.desc}) · *Total:* ${units} unidades\n\n${lines.join("\n")}\n\n*Valor total do lote:* ${totalResale ? "R$ " + brl(totalResale) : "Sob consulta"}\nPode confirmar a disponibilidade e faturamento?`;
+  const msg = `Olá! Gostaria de fazer um *Pedido de Revenda (Atacado)* pela Tabela Progressiva L1MA Motors:\n*Categoria:* ${tier.name} (${tier.label}) · *Total:* ${units} unidades\n\n${lines.join("\n")}\n\n*Valor total do lote:* ${totalResale ? "R$ " + brl(totalResale) : "Sob consulta"}\nPode confirmar a disponibilidade e faturamento?`;
   const waBtn = $("#cWaBtn");
   if (missing > 0) {
     waBtn.classList.add("btn-disabled");
