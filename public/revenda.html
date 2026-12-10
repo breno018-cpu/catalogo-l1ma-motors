@@ -608,8 +608,17 @@ function renderHeroStage() {
   $("#heroDots").innerHTML = picks.map((_, idx) => `<button class="${idx === (heroIdx % picks.length) ? "on" : ""}" onclick="heroIdx=${idx};renderHeroStage()" aria-label="Slide ${idx + 1}"></button>`).join("");
 }
 
+function fillRange(el) {
+  if (!el) return;
+  const min = +el.min || 0, max = +el.max || 100, val = +el.value || 0;
+  const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+  el.style.setProperty("--p", pct + "%");
+}
+
 function renderRoi() {
-  const qty = +$("#roiQty").value;
+  const inp = $("#roiQty");
+  fillRange(inp);
+  const qty = +inp.value;
   const tier = tierForQty(qty);
   $("#roiQtyLbl").textContent = `${qty} motos`;
   $("#roiTierLbl").textContent = `${tier.name} (${tier.desc})`;
@@ -1049,6 +1058,8 @@ function closeSim() { $("#simBg").classList.remove("on"); }
 
 function renderSim() {
   if (!simProd) return;
+  fillRange($("#mEnt"));
+  fillRange($("#mPar"));
   const tier = activeTier();
   const base = tierPrice(simProd, tier);
   const e = +$("#mEnt").value;
