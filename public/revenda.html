@@ -182,7 +182,6 @@ tbody tr.is-out{opacity:.6}
     <div class="tabs" id="catTabs">
       <button class="tab on" data-cat="all">Todos</button>
       <button class="tab" data-cat="ele">Elétricas</button>
-      <button class="tab" data-cat="shineray">Shineray</button>
       <button class="tab" data-cat="off">Off-road</button>
       <button class="tab" data-cat="semi">Semi-novos</button>
     </div>
@@ -317,6 +316,7 @@ function calcParc(val, n) {
 
 function visibleProducts() {
   return (DATA.products || []).filter(p => {
+    if (p.cat === "shineray") return false;
     if (p.resaleActive === false) return false;
     if (p.resaleActive === true) return true;
     return p.active !== false || p.resalePrice != null;
