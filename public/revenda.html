@@ -147,10 +147,16 @@ tbody tr:hover{background:#f3f4f6}
 .vol-mini div.best.on{background:#16a34a;border-color:#16a34a}
 .vol-mini small{display:block;font-size:10px;opacity:.8;font-weight:700}
 .vol-mini b{font-size:12.5px;font-weight:800}
-.det-specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
-.det-spec{background:var(--soft);padding:9px 11px;border-radius:10px}
+.det-specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0 12px}
+.det-spec{background:var(--soft);padding:9px 11px;border-radius:10px;border:1px solid var(--line)}
 .det-spec small{display:block;font-size:11px;color:var(--mut)}
 .det-spec b{font-size:13px}
+.det-sec-lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);margin:14px 0 6px}
+.det-feat{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.det-feat span{font-size:12px;font-weight:600;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:99px;color:var(--txt)}
+.det-colors{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.det-color{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:var(--soft);border:1px solid var(--line);padding:4px 10px;border-radius:99px}
+.det-color i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.2);display:inline-block}
 .det-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:14px}
 .rates-box{border:1px solid var(--line);border-radius:18px 0 18px 0;overflow:hidden;margin-top:16px;background:#fff}
 .rates-hd{background:#fafbfc;padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;flex-wrap:wrap;gap:6px}
@@ -1029,7 +1035,10 @@ function openDet(id) {
           <div style="text-align:right"><small style="color:var(--mut);font-weight:700">VAREJO SUGERIDO</small><div style="font-size:16px;font-weight:800">${p.price != null ? `R$ ${brl0(p.price)}` : "—"}</div>${m ? `<small style="color:#16a34a;font-weight:800">+R$ ${brl0(m.diff)} (${m.pct.toFixed(0)}%)</small>` : ""}</div>
         </div>
         ${volHtml}
-        ${p.specs?.length ? `<div class="det-specs">${p.specs.map(s => `<div class="det-spec"><small>${esc(s[1])}</small><b>${esc(s[0])}</b></div>`).join("")}</div>` : ""}
+        ${p.specs?.length ? `<div class="det-sec-lbl">Ficha Técnica</div><div class="det-specs">${p.specs.map(s => `<div class="det-spec"><small>${esc(s[1])}</small><b>${esc(s[0])}</b></div>`).join("")}</div>` : ""}
+        ${p.feat?.length ? `<div class="det-sec-lbl">Itens de Série & Diferenciais</div><div class="det-feat">${p.feat.map(f => `<span>${esc(f)}</span>`).join("")}</div>` : ""}
+        ${p.colors?.length ? `<div class="det-sec-lbl">Cores Disponíveis</div><div class="det-colors">${p.colors.map(c => `<span class="det-color"><i style="background:${esc(c[1])}"></i>${esc(c[0])}</span>`).join("")}</div>` : ""}
+        ${p.disc ? `<p style="font-size:11.5px;color:var(--mut);line-height:1.45;margin-top:6px">${esc(p.disc)}</p>` : ""}
         <div class="det-actions">
           ${unitVal != null ? `<button class="btn k" style="padding:10px 14px;font-size:13px" onclick="closeDet();openSim('${esc(p.id)}')">Simular</button>` : `<span></span>`}
           <button class="btn wa" style="padding:10px 14px;font-size:13px" onclick="setQty('${esc(p.id)}',1);closeDet()">+ Adicionar (${cart[p.id] || 0})</button>
@@ -1129,6 +1138,8 @@ function openCompare() {
       <tr><td><b>Sugerido Varejo</b></td>${items.map(p => `<td>${p.price ? "R$ " + brl0(p.price) : "—"}</td>`).join("")}</tr>
       <tr><td><b>Margem</b></td>${items.map(p => { const m = marginInfo(p, tierPrice(p, tier)); return `<td style="color:#16a34a;font-weight:800">${m ? `+R$ ${brl0(m.diff)} (${m.pct.toFixed(0)}%)` : "—"}</td>`; }).join("")}</tr>
       <tr><td><b>${maxN()}x Price</b></td>${items.map(p => { const u = tierPrice(p, tier); return `<td>${u != null ? "R$ " + brl(calcParc(u, maxN())) : "—"}</td>`; }).join("")}</tr>
+      <tr><td><b>Ficha Técnica</b></td>${items.map(p => `<td>${(p.specs || []).map(s => `<div><small style="color:var(--mut)">${esc(s[1])}:</small> <b>${esc(s[0])}</b></div>`).join("") || "—"}</td>`).join("")}</td></tr>
+      <tr><td><b>Diferenciais</b></td>${items.map(p => `<td>${(p.feat || []).slice(0, 4).map(f => `• ${esc(f)}`).join("<br>") || "—"}</td>`).join("")}</tr>
     </tbody>
   </table></div>`;
   $("#extraBg").classList.add("on");
