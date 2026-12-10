@@ -121,12 +121,9 @@ tbody tr:hover{background:#f3f4f6}
 /* B2B Modals (2 opposite square corners + 2 opposite rounded corners + sleek custom scrollbars) */
 .m-bg{position:fixed;inset:0;z-index:90;background:rgba(10,10,12,.68);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
 .m-bg.on{display:flex}
-.m-box{background:#fff;width:100%;max-width:560px;border-radius:28px 0 28px 0;padding:26px;box-shadow:0 28px 70px rgba(0,0,0,.32);max-height:90dvh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent}
+.m-box{background:#fff;width:100%;max-width:560px;border-radius:28px 0 28px 0;padding:26px;box-shadow:0 28px 70px rgba(0,0,0,.32);max-height:90dvh;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none}
 .m-box.wide{max-width:1040px}
-.m-box::-webkit-scrollbar,.rates-grid::-webkit-scrollbar,.mc-list::-webkit-scrollbar{width:5px;height:5px}
-.m-box::-webkit-scrollbar-track,.rates-grid::-webkit-scrollbar-track,.mc-list::-webkit-scrollbar-track{background:transparent}
-.m-box::-webkit-scrollbar-thumb,.rates-grid::-webkit-scrollbar-thumb,.mc-list::-webkit-scrollbar-thumb{background:rgba(100,116,139,.35);border-radius:99px}
-.m-box::-webkit-scrollbar-thumb:hover,.rates-grid::-webkit-scrollbar-thumb:hover{background:rgba(100,116,139,.65)}
+.m-box::-webkit-scrollbar,.rates-grid::-webkit-scrollbar,.mc-list::-webkit-scrollbar{display:none}
 .m-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .m-hd h2{font-size:24px;font-weight:900;letter-spacing:-.3px}
 .m-x{width:36px;height:36px;border-radius:12px 0 12px 0;background:var(--soft);font-size:18px;font-weight:800;display:grid;place-items:center;flex-shrink:0;transition:.15s}
@@ -159,10 +156,10 @@ tbody tr:hover{background:#f3f4f6}
 .det-color i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.2);display:inline-block}
 .det-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:14px}
 .rates-box{border:1px solid var(--line);border-radius:18px 0 18px 0;overflow:hidden;margin-top:16px;background:#fff}
-.rates-hd{background:#fafbfc;padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;flex-wrap:wrap;gap:6px}
-.rates-grid{max-height:260px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent}
+.rates-hd{background:#fafbfc;padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;flex-wrap:wrap;gap:8px}
+.rates-grid{overflow-x:auto;scrollbar-width:none}
 .rates-grid table{font-size:12.5px}
-.rates-grid thead th{position:sticky;top:0;z-index:2;background:#0a0a0a;color:#fff;padding:10px 14px}
+.rates-grid thead th{background:#0a0a0a;color:#fff;padding:10px 14px}
 .rates-grid td{padding:8px 14px}
 .mode-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--soft);padding:5px;border-radius:12px;margin-bottom:16px}
 .mode-tabs button{padding:8px;border-radius:9px;font-size:13px;font-weight:700;color:var(--mut)}
@@ -1000,14 +997,19 @@ function openDet(id) {
   const i = mi / 100;
 
   let cardRows = "";
+  let cardRowsFull = "";
   if (cardBase != null) {
     const debTot = cardBase * df;
-    cardRows += `<tr><td><b>Débito</b></td><td>${String(dr).replace(".", ",")}%</td><td>${df.toFixed(6).replace(".", ",")}</td><td><b>R$ ${brl(debTot)}</b></td><td>R$ ${brl(debTot)}</td><td>R$ ${brl(debTot - cardBase)}</td></tr>`;
+    const debRow = `<tr><td><b>Débito</b></td><td>${String(dr).replace(".", ",")}%</td><td>${df.toFixed(6).replace(".", ",")}</td><td><b>R$ ${brl(debTot)}</b></td><td>R$ ${brl(debTot)}</td><td>R$ ${brl(debTot - cardBase)}</td></tr>`;
+    cardRows += debRow;
+    cardRowsFull += debRow;
     for (let n = 1; n <= maxN(); n++) {
       const f = i / (1 - Math.pow(1 + i, -n));
       const pv = cardBase * f;
       const tot = pv * n;
-      cardRows += `<tr><td><b>${n}x</b></td><td>${mi.toFixed(2).replace(".", ",")}% a.m.</td><td>${f.toFixed(6).replace(".", ",")}</td><td><b>R$ ${brl(pv)}</b></td><td>R$ ${brl(tot)}</td><td>R$ ${brl(tot - cardBase)}</td></tr>`;
+      const row = `<tr><td><b>${n}x</b></td><td>${mi.toFixed(2).replace(".", ",")}% a.m.</td><td>${f.toFixed(6).replace(".", ",")}</td><td><b>R$ ${brl(pv)}</b></td><td>R$ ${brl(tot)}</td><td>R$ ${brl(tot - cardBase)}</td></tr>`;
+      cardRowsFull += row;
+      if ([1, 6, 10, 12, 18, 21].includes(n) || n === maxN()) cardRows += row;
     }
   }
 
@@ -1050,18 +1052,30 @@ function openDet(id) {
     <div class="rates-box">
       <div class="rates-hd">
         <span>Tabela no Cartão com Taxas (Débito + 1x a ${maxN()}x)</span>
-        <small style="color:${isResaleBase ? "#16a34a" : "#d97706"};font-weight:700">${isResaleBase ? `Base (${tier.short}): R$ ${brl0(cardBase)},00` : `Base Varejo: R$ ${brl0(cardBase)},00`}</small>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <small style="color:${isResaleBase ? "#16a34a" : "#d97706"};font-weight:700">${isResaleBase ? `Base (${tier.short}): R$ ${brl0(cardBase)},00` : `Base Varejo: R$ ${brl0(cardBase)},00`}</small>
+          <button class="btn-mini" id="toggleRatesBtn" onclick="toggleAllRates(this)">Ver todas (1x–${maxN()}x)</button>
+        </div>
       </div>
       <div class="rates-grid">
         <table>
           <thead><tr><th>Parcela</th><th>Taxa</th><th>Fator</th><th>Valor Parcela</th><th>Total c/ Taxas</th><th>Acréscimo</th></tr></thead>
-          <tbody>${cardRows}</tbody>
+          <tbody id="detRatesBody">${cardRows}</tbody>
         </table>
       </div>
     </div>` : ""}
   `;
+  window._detRates = { summary: cardRows, full: cardRowsFull, expanded: false, max: maxN() };
   $("#detBg").classList.add("on");
 }
+
+window.toggleAllRates = btn => {
+  const st = window._detRates;
+  if (!st) return;
+  st.expanded = !st.expanded;
+  $("#detRatesBody").innerHTML = st.expanded ? st.full : st.summary;
+  btn.textContent = st.expanded ? "Mostrar resumo" : `Ver todas (1x–${st.max}x)`;
+};
 
 function openSim(id) {
   simProd = (DATA.products || []).find(x => x.id === id);
