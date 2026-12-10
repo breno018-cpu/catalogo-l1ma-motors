@@ -11,6 +11,8 @@
     { "source": "/m/:path*", "destination": "/api/index.js?_route=/m/:path*" },
     { "source": "/produto/:path*", "destination": "/api/index.js?_route=/produto/:path*" },
     { "source": "/admin", "destination": "/api/index.js?_route=/admin" },
+    { "source": "/revenda", "destination": "/api/index.js?_route=/revenda" },
+    { "source": "/revendedores", "destination": "/api/index.js?_route=/revenda" },
     { "source": "/index.html", "destination": "/api/index.js?_route=/" },
     { "source": "/", "destination": "/api/index.js?_route=/" }
   ]

@@ -135,6 +135,8 @@ function applyOp(op) {
       delete d.catalogo;
       if (d.price !== undefined) d.price = parseNum(d.price);
       if (d.oldPrice !== undefined) d.oldPrice = parseNum(d.oldPrice);
+      if (d.resalePrice !== undefined) d.resalePrice = parseNum(d.resalePrice);
+      if (d.resaleMinQty !== undefined) d.resaleMinQty = parseNum(d.resaleMinQty);
       if (d.stock !== undefined) d.stock = d.stock === null ? null : Math.max(0, +d.stock);
       if (p) { Object.assign(p, d); snapshot(); return { type: "update", id: d.id, text: `${name(p)} foi atualizado` }; }
       P.push({ active: true, photos: [], specs: [], feat: [], stock: null, oldPrice: null, promo: null, sortOrder: d.sortOrder ?? (P.length + 1), ...d });
@@ -235,6 +237,27 @@ function applyOp(op) {
       const isDrop = p.price && old && p.price < old;
       const t = isDrop ? "pricedown" : "price";
       return { type: t, id: p.id, text: isDrop ? `Baixou! ${name(p)} agora por R$ ${p.price.toLocaleString("pt-BR")}` : `Preço atualizado: ${name(p)} R$ ${p.price ? p.price.toLocaleString("pt-BR") : 'Sob consulta'}` };
+    }
+    // 3B. TABELA DE REVENDEDORES (preço atacado, visibilidade revenda, pedido mínimo)
+    case "resale":
+    case "reseller": {
+      const p = need(op.id);
+      if (op.resalePrice !== undefined || op.price !== undefined || op.value !== undefined) {
+        const raw = op.resalePrice !== undefined ? op.resalePrice : (op.price !== undefined ? op.price : op.value);
+        p.resalePrice = parseNum(raw);
+      }
+      if (op.resaleActive !== undefined || op.active !== undefined) {
+        p.resaleActive = op.resaleActive !== undefined ? !!op.resaleActive : !!op.active;
+      }
+      if (op.resaleMinQty !== undefined) {
+        p.resaleMinQty = parseNum(op.resaleMinQty);
+      }
+      snapshot();
+      return {
+        type: "update",
+        id: p.id,
+        text: `Tabela revenda de ${name(p)}: ${p.resalePrice ? "R$ " + p.resalePrice.toLocaleString("pt-BR") : "Sob consulta"}`
+      };
     }
     // 4. PROMOÇÃO (se está ou não e até quanto)
     case "promo": {
@@ -594,7 +617,7 @@ async function requestHandler(req, res) {
     const assetSubMatch = p.match(/(?:\/moto|\/m|\/produto)?(\/assets\/.*|\/icons\.js|\/catalog\.js|\/app\.js|\/styles\.css|\/icon\.svg|\/manifest\.webmanifest)/i);
     let fp = assetSubMatch 
       ? path.normalize(path.join(PUB, decodeURIComponent(assetSubMatch[1])))
-      : path.normalize(path.join(PUB, p === "/admin" ? "admin.html" : decodeURIComponent(p)));
+      : path.normalize(path.join(PUB, p === "/admin" ? "admin.html" : (p === "/revenda" || p === "/revendedores") ? "revenda.html" : decodeURIComponent(p)));
 
     if (p === "/catalog.js" && isServerless && fs.existsSync("/tmp/catalog.js")) {
       fp = "/tmp/catalog.js";

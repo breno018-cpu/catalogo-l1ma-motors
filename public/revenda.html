@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L1MA Motors · Tabela Exclusiva para Revendedores</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#e10600;--ink:#0a0a0a;--txt:#16181b;--mut:#6b7178;--line:#e7e9ec;--soft:#f5f6f8;--bg:#fff;
+  --green:#16a34a;--green-bg:#ecfdf5;--amber:#d97706;--amber-bg:#fffbeb;--r:16px;--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--soft);color:var(--txt);-webkit-font-smoothing:antialiased;padding-bottom:110px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+img{display:block;max-width:100%}
+.wrap{max-width:1320px;margin:0 auto;padding:0 16px}
+.disp{font-family:Oswald,Inter,sans-serif;text-transform:uppercase;letter-spacing:.4px}
+
+/* Top & Header */
+.topbar{background:var(--ink);color:#fff;font-size:12px;padding:8px 16px;text-align:center;font-weight:600;letter-spacing:.3px}
+.topbar span{color:#ff5449;font-weight:800}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{font-family:Oswald,Inter,sans-serif;font-weight:700;font-size:24px;letter-spacing:.5px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.logo b{color:var(--red)}
+.b2b-pill{background:var(--ink);color:#fff;font-size:11px;font-weight:800;letter-spacing:.8px;padding:5px 10px;border-radius:99px;text-transform:uppercase}
+.hd-actions{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:13px;border-radius:11px;padding:10px 15px;transition:.16s var(--ease);white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-out{background:#fff;border:1.5px solid var(--line);color:var(--txt)}
+.btn-out:hover{border-color:#c9cdd4}
+
+/* Hero Summary */
+.hero{padding:22px 0 14px}
+.hero-box{background:linear-gradient(135deg,#121316,#23262d);color:#fff;border-radius:20px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.hero-box h1{font-size:26px;line-height:1.15;margin-bottom:6px}
+.hero-box p{font-size:13.5px;color:#cbd0d8;max-width:640px;line-height:1.5}
+.kpis{display:flex;gap:12px;flex-wrap:wrap}
+.kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 15px;min-width:120px}
+.kpi small{display:block;font-size:11px;color:#aeb5c0;text-transform:uppercase;letter-spacing:.6px;margin-bottom:2px}
+.kpi strong{font-size:20px;font-weight:800}
+
+/* Filters */
+.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{padding:9px 14px;border-radius:99px;font-size:13px;font-weight:700;background:#fff;border:1.5px solid var(--line);color:var(--mut);transition:.15s}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.right-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.search{position:relative;min-width:240px;flex:0 1 320px}
+.search input{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px 9px 36px;font-size:14px;outline:0}
+.search input:focus{border-color:var(--ink)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--mut);width:16px;height:16px}
+.chk-pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);padding:8px 13px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;user-select:none}
+.chk-pill input{accent-color:var(--ink);width:15px;height:15px}
+
+/* Table */
+.card-box{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.03)}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead th{background:#fafbfc;color:var(--mut);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:13px 14px;border-bottom:1px solid #f0f2f5;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fafbfd}
+tbody tr.is-out{opacity:.6}
+
+.prod-cell{display:flex;align-items:center;gap:12px;min-width:230px}
+.prod-cell img{width:56px;height:56px;border-radius:12px;object-fit:cover;background:#f2f3f5;flex-shrink:0;border:1px solid var(--line)}
+.prod-name{font-weight:800;font-size:14px;color:var(--ink);line-height:1.25}
+.prod-meta{font-size:12px;color:var(--mut);margin-top:2px}
+.cat-tag{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--soft);color:var(--txt);margin-right:5px;text-transform:uppercase}
+
+.st-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.st-ok{background:var(--green-bg);color:var(--green)}
+.st-low{background:var(--amber-bg);color:var(--amber)}
+.st-out{background:#fee2e2;color:#b91c1c}
+
+.price-resale{font-size:16px;font-weight:900;color:var(--green);white-space:nowrap}
+.price-consult{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+.price-retail{font-size:13.5px;font-weight:700;color:var(--txt);white-space:nowrap}
+.margin-badge{display:inline-flex;flex-direction:column;gap:1px;background:var(--green-bg);color:var(--green);padding:4px 9px;border-radius:8px;font-size:12px;font-weight:800;white-space:nowrap}
+.margin-badge small{font-size:10.5px;font-weight:700;opacity:.85}
+.parc-info{font-size:12.5px;font-weight:700;color:var(--txt);white-space:nowrap}
+.parc-info small{display:block;font-size:11px;color:var(--mut);font-weight:600}
+
+.qty-ctrl{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.qty-ctrl button{width:30px;height:30px;display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--ink)}
+.qty-ctrl button:hover{background:var(--soft)}
+.qty-ctrl span{min-width:26px;text-align:center;font-size:13px;font-weight:800}
+.act-row{display:flex;align-items:center;gap:8px}
+.btn-sim{background:var(--soft);color:var(--ink);padding:7px 11px;border-radius:9px;font-size:12px;font-weight:700;border:1px solid var(--line)}
+.btn-sim:hover{background:#e9ecf1}
+
+/* Mobile cards */
+.mob-list{display:none;gap:12px}
+.mob-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px}
+.mob-top{display:flex;gap:12px;align-items:center}
+.mob-top img{width:64px;height:64px;border-radius:12px;object-fit:cover;border:1px solid var(--line)}
+.mob-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--soft);padding:10px;border-radius:12px}
+.mob-grid div small{display:block;font-size:11px;color:var(--mut);font-weight:600}
+.mob-grid div strong{font-size:14px;font-weight:800}
+.mob-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+/* Sticky Cart Bar */
+.cart-bar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--ink);color:#fff;border-top:1px solid rgba(255,255,255,.12);padding:12px 16px max(12px,env(safe-area-inset-bottom));transform:translateY(110%);transition:.25s var(--ease);box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+.cart-bar.on{transform:translateY(0)}
+.cart-in{max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cart-stats{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.cart-stats div small{display:block;font-size:11px;color:#aeb5c0}
+.cart-stats div strong{font-size:17px;font-weight:900}
+.cart-btns{display:flex;gap:8px;align-items:center}
+
+/* Simulator Modal */
+.modal-bg{position:fixed;inset:0;z-index:80;background:rgba(10,10,12,.58);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg.on{display:flex}
+.modal{background:#fff;width:100%;max-width:540px;border-radius:22px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.24);max-height:92dvh;overflow-y:auto}
+.modal-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.modal-hd h2{font-size:18px;font-weight:900}
+.close-btn{width:34px;height:34px;border-radius:50%;background:var(--soft);font-size:18px;font-weight:800;display:grid;place-items:center}
+.mode-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--soft);padding:5px;border-radius:12px;margin-bottom:16px}
+.mode-tabs button{padding:8px;border-radius:9px;font-size:13px;font-weight:700;color:var(--mut)}
+.mode-tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.fld{margin-bottom:14px}
+.fld-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px}
+.fld input[type=range]{width:100%;accent-color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;background:var(--soft);border:1px solid var(--line)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.res-box{background:var(--soft);border-radius:16px;padding:16px;margin-bottom:14px}
+.res-big{font-size:28px;font-weight:900;color:var(--ink);margin:2px 0 4px}
+.res-rows{display:grid;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
+.res-rows div{display:flex;justify-content:space-between}
+.empty{padding:48px 20px;text-align:center;color:var(--mut);font-size:14px}
+
+@media (max-width:860px){
+  .card-box{display:none}
+  .mob-list{display:grid}
+  .hero-box h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  ÁREA EXCLUSIVA B2B · <span>L1MA MOTORS ATACADO</span> · CONDIÇÕES ESPECIAIS PARA REVENDEDORES
+</div>
+
+<header>
+  <div class="wrap hd">
+    <div class="brand">
+      <div class="logo">L<b>1</b>MA MOTORS</div>
+      <span class="b2b-pill">Tabela Revendedores</span>
+    </div>
+    <div class="hd-actions">
+      <a class="btn btn-out" id="waTopBtn" target="_blank" rel="noopener">Falar com Atacado</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-box">
+      <div>
+        <h1 class="disp">Tabela de Preços para Revendedores</h1>
+        <p>Consulte valores exclusivos de atacado, margem estimada sobre o preço sugerido de varejo e simule parcelamento na Tabela Price (2,30% a.m. em até 36x).</p>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><small>Modelos</small><strong id="kTotal">0</strong></div>
+        <div class="kpi"><small>Com Tabela</small><strong id="kPriced">0</strong></div>
+        <div class="kpi"><small>Pronta Entrega</small><strong id="kReady">0</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="tabs" id="catTabs">
+      <button class="tab on" data-cat="all">Todos</button>
+      <button class="tab" data-cat="ele">Elétricas</button>
+      <button class="tab" data-cat="shineray">Shineray</button>
+      <button class="tab" data-cat="off">Off-road</button>
+      <button class="tab" data-cat="semi">Semi-novos</button>
+    </div>
+    <div class="right-ctrl">
+      <label class="chk-pill"><input type="checkbox" id="onlyPriced"> Só com preço revenda</label>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="q" type="search" placeholder="Buscar modelo, marca ou código...">
+      </div>
+    </div>
+  </section>
+
+  <section class="card-box">
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Modelo</th>
+            <th>Disponibilidade</th>
+            <th>Preço Revenda</th>
+            <th>Sugerido Varejo</th>
+            <th>Margem Estimada</th>
+            <th>Cartão (até 36x)</th>
+            <th>Pedido Rápido</th>
+          </tr>
+        </thead>
+        <tbody id="tblBody"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="tblEmpty" style="display:none">Nenhum modelo encontrado para esse filtro.</div>
+  </section>
+
+  <section class="mob-list" id="mobList"></section>
+</main>
+
+<div class="cart-bar" id="cartBar">
+  <div class="cart-in">
+    <div class="cart-stats">
+      <div><small>Unidades no pedido</small><strong id="cUnits">0 motos</strong></div>
+      <div><small>Total Revenda (à vista)</small><strong id="cTotal" style="color:#4ade80">R$ 0,00</strong></div>
+      <div><small>Lucro Bruto Estimado</small><strong id="cProfit">R$ 0,00</strong></div>
+    </div>
+    <div class="cart-btns">
+      <button class="btn btn-out" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.25)" onclick="clearCart()">Limpar</button>
+      <a class="btn btn-green" id="cWaBtn" target="_blank" rel="noopener">Enviar Pedido no WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="simBg" onclick="if(event.target===this)closeSim()">
+  <div class="modal">
+    <div class="modal-hd">
+      <div>
+        <small style="color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.6px">Simulador de Revenda</small>
+        <h2 id="mTitle">Modelo</h2>
+      </div>
+      <button class="close-btn" onclick="closeSim()">×</button>
+    </div>
+
+    <div class="mode-tabs" id="mModes">
+      <button class="on" data-mode="card">Crédito 36x</button>
+      <button data-mode="debit">Débito</button>
+      <button data-mode="pix">Pix à vista</button>
+    </div>
+
+    <div id="mCardControls">
+      <div class="fld">
+        <div class="fld-top"><span>Entrada</span><span id="mEntLbl">0%</span></div>
+        <input type="range" id="mEnt" min="0" max="80" step="5" value="0">
+        <div class="chips" id="mEntChips">
+          <button class="chip on" data-e="0">Sem entrada</button>
+          <button class="chip" data-e="20">20%</button>
+          <button class="chip" data-e="30">30%</button>
+          <button class="chip" data-e="50">50%</button>
+        </div>
+      </div>
+      <div class="fld">
+        <div class="fld-top"><span>Parcelas (Tabela Price 2,30% a.m.)</span><span id="mParLbl">12x</span></div>
+        <input type="range" id="mPar" min="1" max="36" step="1" value="12">
+        <div class="chips" id="mParChips">
+          <button class="chip" data-n="1">1x</button>
+          <button class="chip" data-n="6">6x</button>
+          <button class="chip on" data-n="12">12x</button>
+          <button class="chip" data-n="18">18x</button>
+          <button class="chip" data-n="24">24x</button>
+          <button class="chip" data-n="36">36x</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="res-box">
+      <small id="mResSub" style="color:var(--mut);font-weight:700"></small>
+      <div class="res-big" id="mResBig">R$ 0,00</div>
+      <div class="res-rows" id="mResRows"></div>
+    </div>
+
+    <a class="btn btn-green" style="width:100%" id="mWaBtn" target="_blank" rel="noopener">Solicitar essa condição no WhatsApp</a>
+  </div>
+</div>
+
+<script src="/catalog.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const brl = v => Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const brl0 = v => Math.round(Number(v || 0)).toLocaleString("pt-BR");
+const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+const CAT_LABELS = { ele: "Elétricas", shineray: "Shineray", off: "Off-road", semi: "Semi-novos" };
+let DATA = window.CATALOG || { products: [], config: {} };
+let curCat = "all";
+let cart = {};
+let simProd = null;
+let simMode = "card";
+
+const urlParams = new URLSearchParams(location.search);
+function getWaPhone() {
+  const paramTel = (urlParams.get("tel") || urlParams.get("v") || "").replace(/\D/g, "");
+  return paramTel || (DATA.config?.whatsapp || "").replace(/\D/g, "");
+}
+function waLink(msg) {
+  const tel = getWaPhone();
+  return `https://wa.me/${tel}?text=${encodeURIComponent(msg)}`;
+}
+
+function maxN() { return DATA.config?.maxInstallments || 36; }
+function calcParc(val, n) {
+  const mi = DATA.config?.monthlyInterestRate ?? 2.3;
+  const i = mi / 100;
+  return val * (i / (1 - Math.pow(1 + i, -n)));
+}
+
+function visibleProducts() {
+  return (DATA.products || []).filter(p => {
+    if (p.resaleActive === false) return false;
+    if (p.resaleActive === true) return true;
+    return p.active !== false || p.resalePrice != null;
+  });
+}
+
+function filteredProducts() {
+  const q = $("#q").value.trim().toLowerCase();
+  const onlyPriced = $("#onlyPriced").checked;
+  return visibleProducts()
+    .filter(p => {
+      if (curCat !== "all" && p.cat !== curCat) return false;
+      if (onlyPriced && p.resalePrice == null) return false;
+      if (q) {
+        const hay = `${p.name} ${p.brand} ${p.id} ${p.sub}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    })
+    .sort((a, b) => {
+      const ap = a.resalePrice != null ? 0 : 1;
+      const bp = b.resalePrice != null ? 0 : 1;
+      if (ap !== bp) return ap - bp;
+      return (a.sortOrder ?? 999) - (b.sortOrder ?? 999);
+    });
+}
+
+function stockBadge(p) {
+  const low = DATA.config?.lowStockThreshold ?? 2;
+  if (p.stock === 0) return '<span class="st-pill st-out">Esgotado</span>';
+  if (p.stock != null && p.stock <= low) return `<span class="st-pill st-low">Últimas ${p.stock} un.</span>`;
+  if (p.stock != null) return `<span class="st-pill st-ok">${p.stock} un. em estoque</span>`;
+  return '<span class="st-pill st-ok">Pronta entrega</span>';
+}
+
+function marginInfo(p) {
+  if (p.resalePrice == null || !p.price || p.price <= p.resalePrice) return null;
+  const diff = p.price - p.resalePrice;
+  const pct = (diff / p.resalePrice) * 100;
+  return { diff, pct };
+}
+
+function render() {
+  const all = visibleProducts();
+  $("#kTotal").textContent = all.length;
+  $("#kPriced").textContent = all.filter(p => p.resalePrice != null).length;
+  $("#kReady").textContent = all.filter(p => p.stock !== 0).length;
+  $("#waTopBtn").href = waLink("Olá! Vim pela Tabela de Revendedores da L1MA Motors e gostaria de atendimento para atacado.");
+
+  const list = filteredProducts();
+  $("#tblEmpty").style.display = list.length ? "none" : "block";
+
+  $("#tblBody").innerHTML = list.map(p => {
+    const qty = cart[p.id] || 0;
+    const m = marginInfo(p);
+    const baseVal = p.resalePrice;
+    const p36 = baseVal ? calcParc(baseVal, maxN()) : null;
+    const imgSrc = p.image || p.photos?.[0] || "/icon.svg";
+    return `<tr class="${p.stock === 0 ? "is-out" : ""}">
+      <td>
+        <div class="prod-cell">
+          <img src="${esc(imgSrc)}" alt="${esc(p.name)}" loading="lazy">
+          <div>
+            <div class="prod-name">${esc(p.name)}</div>
+            <div class="prod-meta"><span class="cat-tag">${esc(CAT_LABELS[p.cat] || p.cat)}</span>${esc(p.sub || "")} · <small>${esc(p.id)}</small></div>
+          </div>
+        </div>
+      </td>
+      <td>${stockBadge(p)}</td>
+      <td>${baseVal != null ? `<div class="price-resale">R$ ${brl0(baseVal)},00</div>` : `<div class="price-consult">Sob consulta</div>`}</td>
+      <td>${p.price != null ? `<div class="price-retail">R$ ${brl0(p.price)},00</div>` : `<span style="color:var(--mut)">—</span>`}</td>
+      <td>${m ? `<div class="margin-badge">+R$ ${brl0(m.diff)}<small>${m.pct.toFixed(1).replace(".", ",")}% lucro</small></div>` : `<span style="color:var(--mut)">—</span>`}</td>
+      <td>${p36 != null ? `<div class="parc-info">${maxN()}x R$ ${brl(p36)}<small>Price 2,30% a.m.</small></div>` : `<span style="color:var(--mut)">—</span>`}</td>
+      <td>
+        <div class="act-row">
+          ${baseVal != null ? `<button class="btn-sim" onclick="openSim('${esc(p.id)}')">Simular</button>` : ""}
+          <div class="qty-ctrl">
+            <button onclick="setQty('${esc(p.id)}', -1)">−</button>
+            <span>${qty}</span>
+            <button onclick="setQty('${esc(p.id)}', 1)">+</button>
+          </div>
+        </div>
+      </td>
+    </tr>`;
+  }).join("");
+
+  $("#mobList").innerHTML = list.length ? list.map(p => {
+    const qty = cart[p.id] || 0;
+    const m = marginInfo(p);
+    const baseVal = p.resalePrice;
+    const p36 = baseVal ? calcParc(baseVal, maxN()) : null;
+    const imgSrc = p.image || p.photos?.[0] || "/icon.svg";
+    return `<div class="mob-card">
+      <div class="mob-top">
+        <img src="${esc(imgSrc)}" alt="${esc(p.name)}" loading="lazy">
+        <div style="flex:1">
+          <div class="prod-name">${esc(p.name)}</div>
+          <div class="prod-meta" style="margin-bottom:6px"><span class="cat-tag">${esc(CAT_LABELS[p.cat] || p.cat)}</span>${esc(p.sub || "")}</div>
+          ${stockBadge(p)}
+        </div>
+      </div>
+      <div class="mob-grid">
+        <div><small>Preço Revenda</small><strong style="color:var(--green)">${baseVal != null ? `R$ ${brl0(baseVal)},00` : "Sob consulta"}</strong></div>
+        <div><small>Sugerido Varejo</small><strong>${p.price != null ? `R$ ${brl0(p.price)},00` : "—"}</strong></div>
+        <div><small>Margem Estimada</small><strong style="color:var(--green)">${m ? `+R$ ${brl0(m.diff)} (${m.pct.toFixed(1).replace(".", ",")}%)` : "—"}</strong></div>
+        <div><small>Cartão ${maxN()}x</small><strong>${p36 != null ? `R$ ${brl(p36)}` : "—"}</strong></div>
+      </div>
+      <div class="mob-foot">
+        ${baseVal != null ? `<button class="btn-sim" onclick="openSim('${esc(p.id)}')">Simular Cartão</button>` : `<span></span>`}
+        <div class="qty-ctrl">
+          <button onclick="setQty('${esc(p.id)}', -1)">−</button>
+          <span>${qty}</span>
+          <button onclick="setQty('${esc(p.id)}', 1)">+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("") : '<div class="empty">Nenhum modelo encontrado para esse filtro.</div>';
+
+  renderCart();
+}
+
+function setQty(id, delta) {
+  const next = Math.max(0, (cart[id] || 0) + delta);
+  if (next === 0) delete cart[id];
+  else cart[id] = next;
+  render();
+}
+function clearCart() { cart = {}; render(); }
+
+function renderCart() {
+  const entries = Object.entries(cart).filter(([, q]) => q > 0);
+  const bar = $("#cartBar");
+  if (!entries.length) { bar.classList.remove("on"); return; }
+  bar.classList.add("on");
+
+  let units = 0, totalResale = 0, totalProfit = 0;
+  const lines = [];
+  entries.forEach(([id, q]) => {
+    const p = (DATA.products || []).find(x => x.id === id);
+    if (!p) return;
+    units += q;
+    const rPrice = p.resalePrice || 0;
+    const sub = rPrice * q;
+    totalResale += sub;
+    if (p.resalePrice && p.price && p.price > p.resalePrice) {
+      totalProfit += (p.price - p.resalePrice) * q;
+    }
+    lines.push(`• ${q}x ${p.name} (${p.resalePrice ? "R$ " + brl0(p.resalePrice) + "/un" : "Sob consulta"})`);
+  });
+
+  $("#cUnits").textContent = `${units} ${units === 1 ? "moto" : "motos"}`;
+  $("#cTotal").textContent = totalResale ? `R$ ${brl(totalResale)}` : "Sob consulta";
+  $("#cProfit").textContent = `R$ ${brl(totalProfit)}`;
+
+  const msg = `Olá! Gostaria de fazer um *Pedido de Revenda (Atacado)* pela Tabela de Revendedores L1MA Motors:\n\n${lines.join("\n")}\n\n*Total estimado:* ${totalResale ? "R$ " + brl(totalResale) : "Sob consulta"}\nPode confirmar a disponibilidade e faturamento?`;
+  $("#cWaBtn").href = waLink(msg);
+}
+
+function openSim(id) {
+  simProd = (DATA.products || []).find(x => x.id === id);
+  if (!simProd || !simProd.resalePrice) return;
+  $("#mTitle").textContent = `${simProd.name} (Revenda)`;
+  $("#mPar").max = maxN();
+  $("#simBg").classList.add("on");
+  renderSim();
+}
+function closeSim() { $("#simBg").classList.remove("on"); }
+
+function renderSim() {
+  if (!simProd) return;
+  const base = simProd.resalePrice;
+  const e = +$("#mEnt").value;
+  const n = +$("#mPar").value;
+  const ent = base * (e / 100);
+  const rest = base - ent;
+
+  $("#mEntLbl").textContent = `${e}% · R$ ${brl(ent)}`;
+  $("#mParLbl").textContent = `${n}x`;
+  $$("#mEntChips .chip").forEach(c => c.classList.toggle("on", +c.dataset.e === e));
+  $$("#mParChips .chip").forEach(c => c.classList.toggle("on", +c.dataset.n === n));
+  $("#mCardControls").style.display = simMode === "card" ? "block" : "none";
+
+  let msg = "";
+  if (simMode === "pix") {
+    $("#mResSub").textContent = "Valor exclusivo revenda no Pix / TED";
+    $("#mResBig").textContent = `R$ ${brl(base)}`;
+    $("#mResRows").innerHTML = `<div><span>Preço Revenda</span><b>R$ ${brl(base)}</b></div><div><span>Varejo Sugerido</span><b>${simProd.price ? "R$ " + brl(simProd.price) : "—"}</b></div>`;
+    msg = `Olá! Quero fechar *${simProd.name}* na Tabela Revenda à vista (Pix): R$ ${brl(base)}.`;
+  } else if (simMode === "debit") {
+    const dr = DATA.config?.debitRate ?? 1.98;
+    const df = DATA.config?.debitFactor;
+    const tot = df != null ? base * df : base / (1 - dr / 100);
+    $("#mResSub").textContent = `Débito revenda (taxa ${String(dr).replace(".", ",")}%)`;
+    $("#mResBig").textContent = `R$ ${brl(tot)}`;
+    $("#mResRows").innerHTML = `<div><span>Preço Revenda</span><b>R$ ${brl(base)}</b></div><div><span>Taxa débito</span><b>${String(dr).replace(".", ",")}%</b></div><div><span>Total no débito</span><b>R$ ${brl(tot)}</b></div>`;
+    msg = `Olá! Quero simular *${simProd.name}* na Tabela Revenda no débito: R$ ${brl(tot)}.`;
+  } else {
+    const mi = DATA.config?.monthlyInterestRate ?? 2.3;
+    const pv = calcParc(rest, n);
+    const tot = ent + pv * n;
+    $("#mResSub").textContent = ent ? `Entrada de R$ ${brl(ent)} + parcelas` : `Sem entrada · Tabela Price ${mi.toFixed(2).replace(".", ",")}% a.m.`;
+    $("#mResBig").textContent = `${n}x R$ ${brl(pv)}`;
+    $("#mResRows").innerHTML = `
+      <div><span>Preço Revenda</span><b>R$ ${brl(base)}</b></div>
+      <div><span>Entrada (${e}%)</span><b>R$ ${brl(ent)}</b></div>
+      <div><span>Saldo financiado</span><b>R$ ${brl(rest)}</b></div>
+      <div><span>Taxa mensal</span><b>${mi.toFixed(2).replace(".", ",")}% a.m.</b></div>
+      <div><span>Total final</span><b>R$ ${brl(tot)}</b></div>`;
+    msg = `Olá! Simulei na Tabela Revenda a *${simProd.name}* (R$ ${brl0(base)},00): entrada R$ ${brl(ent)} + ${n}x de R$ ${brl(pv)} (Total R$ ${brl(tot)}).`;
+  }
+  $("#mWaBtn").href = waLink(msg);
+}
+
+$("#catTabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab");
+  if (!b) return;
+  curCat = b.dataset.cat;
+  $$("#catTabs .tab").forEach(x => x.classList.toggle("on", x === b));
+  render();
+});
+$("#q").addEventListener("input", render);
+$("#onlyPriced").addEventListener("change", render);
+
+$("#mModes").addEventListener("click", e => {
+  const b = e.target.closest("button[data-mode]");
+  if (!b) return;
+  simMode = b.dataset.mode;
+  $$("#mModes button").forEach(x => x.classList.toggle("on", x === b));
+  renderSim();
+});
+$("#mEnt").addEventListener("input", renderSim);
+$("#mPar").addEventListener("input", renderSim);
+$("#mEntChips").addEventListener("click", e => {
+  const c = e.target.closest("[data-e]");
+  if (c) { $("#mEnt").value = c.dataset.e; renderSim(); }
+});
+$("#mParChips").addEventListener("click", e => {
+  const c = e.target.closest("[data-n]");
+  if (c) { $("#mPar").value = c.dataset.n; renderSim(); }
+});
+
+async function loadCatalog() {
+  try {
+    const r = await fetch("/api/catalog?v=" + Date.now(), { cache: "no-store" });
+    if (r.ok) DATA = await r.json();
+  } catch {}
+  render();
+}
+loadCatalog();
+
+try {
+  const es = new EventSource("/api/stream");
+  es.onmessage = ev => {
+    try {
+      const msg = JSON.parse(ev.data);
+      if (msg && msg.version && msg.version !== DATA.version) loadCatalog();
+    } catch {}
+  };
+} catch {}
+</script>
+</body>
+</html>

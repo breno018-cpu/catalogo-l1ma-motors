@@ -30,7 +30,7 @@ code{background:#f0f1f3;padding:2px 6px;border-radius:5px;font-size:12px}
 <body>
 <div class="wrap">
  <div class="top"><div><h1>L<i>1</i>MA · Painel de Integração</h1><p style="color:#6b7178;font-size:13px">Simula o seu sistema central enviando dados para o catálogo em tempo real. Abra o catálogo em outra aba para ver as animações.</p></div>
-  <div class="row"><input id="tk" placeholder="Token de sincronização" style="width:220px"><a href="/" target="_blank"><button class="o">Abrir catálogo</button></a></div></div>
+  <div class="row"><input id="tk" placeholder="Token de sincronização" style="width:220px"><a href="/revenda" target="_blank"><button class="o">Tabela Revenda</button></a><a href="/" target="_blank"><button class="o">Abrir catálogo</button></a></div></div>
 
  <div class="box"><h2>Estoque, preço e promoções</h2><div class="scroll"><table id="tb"></table></div></div>
 
@@ -64,7 +64,7 @@ code{background:#f0f1f3;padding:2px 6px;border-radius:5px;font-size:12px}
  <div class="box"><h2>Log de sincronização</h2><div class="log" id="log"></div></div>
 
  <div class="box"><h2>Integração com o seu sistema</h2><p style="font-size:13px;line-height:1.7">Seu sistema envia <code>POST /api/sync</code> com cabeçalho <code>Authorization: Bearer TOKEN</code>. Exemplos:<br>
-  <code>{"action":"stock","id":"passion","value":0}</code> · <code>{"action":"price","id":"toky01","value":9990}</code> · <code>{"action":"promo","id":"vegas","promo":{"label":"10% OFF"}}</code><br>
+  <code>{"action":"stock","id":"passion","value":0}</code> · <code>{"action":"price","id":"toky01","value":9990}</code> · <code>{"action":"resale","id":"passion","resalePrice":6490}</code> · <code>{"action":"promo","id":"vegas","promo":{"label":"10% OFF"}}</code><br>
   Também aceita uma lista de operações em lote. Veja <code>INTEGRACAO.md</code>.</p></div>
 </div>
 <script>
@@ -77,7 +77,7 @@ async function send(op){
  const j=await r.json();log(JSON.stringify(op)+"\n  → "+(j.ok?"OK v"+j.version:"ERRO "+(j.error||JSON.stringify(j.errors))));await load();return j}
 function render(){
  const c=D.config,low=c.lowStockThreshold??2;
- $("#tb").innerHTML=`<tr><th></th><th>Modelo</th><th>Catálogo</th><th>Situação</th><th>Estoque</th><th>Preço</th><th>Promoção</th><th>Ações</th></tr>`+D.products.map(p=>`<tr style="${p.active===false?"opacity:.4":""}">
+ $("#tb").innerHTML=`<tr><th></th><th>Modelo</th><th>Catálogo</th><th>Situação</th><th>Estoque</th><th>Preço Varejo</th><th>Revenda (R$)</th><th>Promoção</th><th>Ações</th></tr>`+D.products.map(p=>`<tr style="${p.active===false?"opacity:.4":""}">
   <td><img src="${p.image||(p.photos?.[0]||"icon.svg")}"></td><td><b>${p.brand} ${p.name}</b><br><small>${p.id}</small></td>
   <td><select style="width:115px;padding:5px 6px;font-size:12px;border-radius:6px" onchange="send({action:'category',id:'${p.id}',cat:this.value})">
     <option value="ele" ${p.cat==='ele'?'selected':''}>⚡ Elétricas</option>
@@ -88,6 +88,7 @@ function render(){
   <td>${p.stock===0?'<span class="pill out">ESGOTADO</span>':p.stock!=null&&p.stock<=low?'<span class="pill low">BAIXO</span>':'<span class="pill">OK</span>'}</td>
   <td><div class="row"><input class="n" type="number" min="0" value="${p.stock??""}" placeholder="—" id="s-${p.id}"><button onclick="send({action:'stock',id:'${p.id}',value:$('#s-${p.id}').value===''?null:+$('#s-${p.id}').value})">OK</button><button class="r" onclick="send({action:'stock',id:'${p.id}',value:0})">Zerar</button></div></td>
   <td><div class="row"><input class="p" type="number" value="${p.price??""}" placeholder="consulta" id="p-${p.id}"><button onclick="send({action:'price',id:'${p.id}',value:$('#p-${p.id}').value===''?null:+$('#p-${p.id}').value})">OK</button></div></td>
+  <td><div class="row"><input class="p" type="number" value="${p.resalePrice??""}" placeholder="consulta" id="rp-${p.id}"><button class="g" onclick="send({action:'resale',id:'${p.id}',resalePrice:$('#rp-${p.id}').value===''?null:+$('#rp-${p.id}').value})">OK</button></div></td>
   <td><div class="row"><input class="p" value="${p.promo?.label||""}" placeholder="ex.: 10% OFF" id="pr-${p.id}"><button class="y" onclick="send({action:'promo',id:'${p.id}',promo:$('#pr-${p.id}').value?{label:$('#pr-${p.id}').value}:null})">OK</button></div></td>
   <td><div class="row"><button class="o" onclick="send({action:'active',id:'${p.id}',value:${p.active===false}})">${p.active===false?"Reativar":"Ocultar"}</button><button class="r" onclick="confirm('Remover ${p.name} definitivamente?')&&send({action:'remove',id:'${p.id}'})">Remover</button></div></td></tr>`).join("");
  $("#cfW").value=c.whatsapp||"";$("#cfL").value=c.lowStockThreshold??2;$("#cfM").value=c.maxInstallments||36;$("#cfR").value=(c.installmentRates||[]).join(",");
