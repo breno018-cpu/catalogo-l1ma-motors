@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=20261111_03">
 <style>
-body{padding-bottom:120px}
+body{padding-bottom:32px}
 .b2b-badge{display:inline-flex;align-items:center;gap:6px;background:var(--cs);color:var(--c);border:1px solid #f3554033;font-size:11px;font-weight:800;letter-spacing:1px;padding:6px 12px;border-radius:99px;text-transform:uppercase;white-space:nowrap}
 
 /* Escala Progressiva (Clean White Dealership Style) */
@@ -75,21 +75,31 @@ tbody tr:hover{background:#fafbfd}
 .roi-res small{display:block;font-size:11px;color:#9ca3af;text-transform:uppercase;margin-bottom:3px;font-weight:700}
 .roi-res strong{font-size:20px;font-weight:900}
 
-/* Sticky Cart & Compare */
-.cmp-bar{position:fixed;right:20px;bottom:118px;z-index:54;background:var(--ink);color:#fff;border-radius:99px;padding:8px 15px;display:none;align-items:center;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.28);font-size:12.5px;font-weight:700}
+/* Floating Order Pill & Compare Pill */
+.cmp-bar{position:fixed;left:20px;bottom:20px;z-index:54;background:var(--ink);color:#fff;border-radius:99px;padding:10px 16px;display:none;align-items:center;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.22);font-size:12.5px;font-weight:700}
 .cmp-bar.on{display:flex}
-.cart-bar{position:fixed;left:0;right:0;bottom:0;z-index:65;background:var(--ink);color:#fff;border-top:1px solid rgba(255,255,255,.12);padding:12px 20px max(12px,env(safe-area-inset-bottom));transform:translateY(115%);transition:.25s var(--ease);box-shadow:0 -12px 34px rgba(0,0,0,.3)}
-.cart-bar.on{transform:translateY(0)}
-.cart-prog-wrap{max-width:1360px;margin:0 auto 10px}
-.cart-prog-top{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:#cbd1db;margin-bottom:5px;gap:10px;flex-wrap:wrap}
-.cart-prog-bar{height:5px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
-.cart-prog-fill{height:100%;background:linear-gradient(90deg,#f59e0b,#22c55e);border-radius:99px;transition:width .25s var(--ease)}
-.cart-in{max-width:1360px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.cart-stats{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.cart-stats div small{display:block;font-size:10.5px;color:#9ca3af;text-transform:uppercase;letter-spacing:.5px}
-.cart-stats div strong{font-size:16.5px;font-weight:900}
-.cart-btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.btn-disabled{background:#2a2e38!important;color:#8e96a3!important;pointer-events:none;cursor:not-allowed}
+.order-fab{position:fixed;right:20px;bottom:20px;z-index:65;background:var(--ink);color:#fff;border-radius:99px;padding:12px 20px;display:none;align-items:center;gap:12px;box-shadow:0 14px 34px rgba(0,0,0,.28);cursor:pointer;transition:.2s var(--ease);border:1.5px solid rgba(255,255,255,.15)}
+.order-fab:hover{transform:translateY(-2px);background:#16181f}
+.order-fab.on{display:flex}
+.order-fab-cnt{background:var(--red);color:#fff;font-size:12px;font-weight:900;min-width:24px;height:24px;border-radius:99px;display:grid;place-items:center;padding:0 7px}
+.order-fab-txt{display:flex;flex-direction:column;text-align:left;line-height:1.15}
+.order-fab-txt small{font-size:10.5px;color:#aeb5c0;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.order-fab-txt strong{font-size:14px;font-weight:800}
+
+/* Order Drawer Modal */
+.ord-prog{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.ord-prog-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:7px;gap:8px;flex-wrap:wrap}
+.ord-prog-bar{height:7px;background:var(--line);border-radius:99px;overflow:hidden}
+.ord-prog-fill{height:100%;background:linear-gradient(90deg,#f59e0b,#16a34a);border-radius:99px;transition:width .25s var(--ease)}
+.ord-items{display:grid;gap:10px;max-height:42dvh;overflow-y:auto;margin-bottom:16px;padding-right:4px}
+.ord-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.ord-item-l{display:flex;align-items:center;gap:10px;min-width:0}
+.ord-item-l img{width:54px;height:42px;object-fit:contain;background:#f7f8fa;border-radius:9px;padding:3px;border:1px solid var(--line);flex-shrink:0}
+.ord-item-l div{min-width:0}
+.ord-item-l b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ord-item-l small{font-size:12px;color:var(--mut)}
+.ord-item-r{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.btn-disabled{background:#e5e7eb!important;color:#9ca3af!important;pointer-events:none;cursor:not-allowed;box-shadow:none!important}
 
 /* B2B Modals */
 .m-bg{position:fixed;inset:0;z-index:90;background:rgba(10,10,12,.65);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
@@ -136,7 +146,7 @@ tbody tr:hover{background:#fafbfd}
 .res-rows div{display:flex;justify-content:space-between}
 
 @media print{
-  header,.top,.hero,.trust,.tier-sec,.cat-head,#gridList,#tableBox,.roi-sec,.cta-end,footer,.cart-bar,.cmp-bar{display:none!important}
+  header,.top,.hero,.trust,.tier-sec,.cat-head,#gridList,#tableBox,.roi-sec,.cta-end,footer,.order-fab,.cmp-bar{display:none!important}
   body{padding:0}
   .m-bg{position:static;background:#fff;display:block!important;padding:0}
   .m-box{box-shadow:none;max-width:100%;max-height:none;padding:0}
@@ -172,6 +182,7 @@ tbody tr:hover{background:#fafbfd}
    <a href="#simulador-lucro" class="tab">Simular Lucro</a>
   </nav>
   <div class="hcta">
+   <button class="btn o rp" id="hdrOrderBtn" onclick="openOrder()" style="display:none;min-height:42px;padding:8px 14px">Ver Pedido (<span id="hdrOrderCnt">0</span>)</button>
    <span class="b2b-badge">Atacado B2B</span>
    <a class="btn c rp" id="waTopBtn" target="_blank" rel="noopener">Atendimento Atacado</a>
   </div>
@@ -324,25 +335,22 @@ tbody tr:hover{background:#fafbfd}
  <button style="color:#9ca3af;font-size:16px;font-weight:800" onclick="clearCompare()">×</button>
 </div>
 
-<div class="cart-bar" id="cartBar">
- <div class="cart-prog-wrap">
-  <div class="cart-prog-top">
-   <span id="cProgTxt">Pedido mínimo: 5 motos</span>
-   <span id="cTierTxt">Lote Inicial · 5 a 9 motos</span>
-  </div>
-  <div class="cart-prog-bar"><div class="cart-prog-fill" id="cProgFill" style="width:0%"></div></div>
+<button class="order-fab" id="orderFab" onclick="openOrder()">
+ <span class="order-fab-cnt" id="fabCnt">0</span>
+ <div class="order-fab-txt">
+  <small id="fabTier">Ver Pedido</small>
+  <strong id="fabTotal">R$ 0,00</strong>
  </div>
- <div class="cart-in">
-  <div class="cart-stats">
-   <div><small>Unidades (mín. 5)</small><strong id="cUnits">0 / 5</strong></div>
-   <div><small>Total do Lote</small><strong id="cTotal" style="color:#4ade80">R$ 0,00</strong></div>
-   <div><small>Lucro Estimado</small><strong id="cProfit">R$ 0,00</strong></div>
+ <svg class="i" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+</button>
+
+<div class="m-bg" id="orderBg" onclick="if(event.target===this)closeOrder()">
+ <div class="m-box" style="max-width:640px">
+  <div class="m-hd">
+   <div><small style="color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.6px">Lote de Atacado</small><h2>Meu Pedido de Revenda</h2></div>
+   <button class="m-x" onclick="closeOrder()">×</button>
   </div>
-  <div class="cart-btns">
-   <button class="btn o" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.25);min-height:40px;padding:8px 14px" onclick="openQuote()">Proposta PDF</button>
-   <button class="btn o" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.25);min-height:40px;padding:8px 14px" onclick="clearCart()">Limpar</button>
-   <a class="btn wa rp" style="min-height:40px;padding:8px 16px" id="cWaBtn" target="_blank" rel="noopener">Enviar Pedido no WhatsApp</a>
-  </div>
+  <div id="orderBody"></div>
  </div>
 </div>
 
@@ -696,58 +704,119 @@ function setExactQty(id, val) {
 }
 function clearCart() { cart = {}; render(); }
 
-function renderCart() {
+function closeOrder() { $("#orderBg").classList.remove("on"); }
+function openOrder() {
+  renderOrderBody();
+  $("#orderBg").classList.add("on");
+}
+
+function renderOrderBody() {
   const entries = Object.entries(cart).filter(([, q]) => q > 0);
-  const bar = $("#cartBar");
-  if (!entries.length) { bar.classList.remove("on"); return; }
-  bar.classList.add("on");
+  const body = $("#orderBody");
+  if (!entries.length) {
+    body.innerHTML = `<div style="text-align:center;padding:32px 12px;color:var(--mut)">
+      <p style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px">Seu pedido ainda está vazio</p>
+      <p style="font-size:13px;margin-bottom:16px">Adicione pelo menos 5 motos na vitrine para montar seu lote.</p>
+      <button class="btn k" onclick="closeOrder()">Explorar Modelos</button>
+    </div>`;
+    return;
+  }
 
   const units = cartUnits();
   const tier = tierForQty(units);
+  const missing = Math.max(0, MIN_ORDER - units);
+  const pct = Math.min(100, Math.round((units / 40) * 100));
+  const nextTier = TIERS.find(t => t.min > units);
+
+  let progMsg = "";
+  if (missing > 0) progMsg = `Faltam <b style="color:#d97706">${missing} motos</b> para atingir o mínimo de 5 unidades`;
+  else if (nextTier) {
+    const toNext = nextTier.min - units;
+    progMsg = `Mínimo OK! Faltam <b style="color:#16a34a">${toNext} ${toNext === 1 ? "moto" : "motos"}</b> para ${nextTier.name} (${nextTier.desc})`;
+  } else progMsg = `<b style="color:#16a34a">Ápice atingido (40+ motos): maior desconto aplicado!</b>`;
+
   let totalResale = 0, totalProfit = 0;
   const lines = [];
+  const rowsHtml = entries.map(([id, q]) => {
+    const p = (DATA.products || []).find(x => x.id === id);
+    if (!p) return "";
+    const uPrice = tierPrice(p, tier);
+    const sub = uPrice != null ? uPrice * q : 0;
+    totalResale += sub;
+    if (uPrice != null && p.price && p.price > uPrice) totalProfit += (p.price - uPrice) * q;
+    lines.push(`• ${q}x ${p.name} (${uPrice != null ? "R$ " + brl0(uPrice) + "/un" : "Sob consulta"})`);
+    return `<div class="ord-item">
+      <div class="ord-item-l">
+        <img src="${esc(p.image || p.photos?.[0] || "/icon.svg")}" alt="${esc(p.name)}">
+        <div>
+          <b>${esc(p.name)}</b>
+          <small>${uPrice != null ? `R$ ${brl0(uPrice)} / un · Sub: R$ ${brl(sub)}` : "Sob consulta"}</small>
+        </div>
+      </div>
+      <div class="ord-item-r">
+        <div class="qty-ctrl">
+          <button onclick="setQty('${esc(p.id)}', -1)">−</button>
+          <input type="number" min="0" value="${q}" onchange="setExactQty('${esc(p.id)}', this.value)">
+          <button onclick="setQty('${esc(p.id)}', 1)">+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
 
-  entries.forEach(([id, q]) => {
+  const msg = `Olá! Gostaria de fazer um *Pedido de Revenda (Atacado)* pela Tabela Progressiva L1MA Motors:\n*Categoria:* ${tier.name} (${tier.label}) · *Total:* ${units} unidades\n\n${lines.join("\n")}\n\n*Valor total do lote:* ${totalResale ? "R$ " + brl(totalResale) : "Sob consulta"}\nPode confirmar a disponibilidade e faturamento?`;
+
+  body.innerHTML = `
+    <div class="ord-prog">
+      <div class="ord-prog-top"><span>${progMsg}</span><span>${tier.name} (${tier.label})</span></div>
+      <div class="ord-prog-bar"><div class="ord-prog-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div class="ord-items">${rowsHtml}</div>
+    <div class="res-box">
+      <div class="res-rows" style="margin:0;padding:0;border:0">
+        <div><span>Total de unidades</span><b>${units} ${units === 1 ? "moto" : "motos"}</b></div>
+        <div><span>Total do lote (à vista)</span><b style="color:#16a34a;font-size:17px">${totalResale ? "R$ " + brl(totalResale) : "Sob consulta"}</b></div>
+        <div><span>Lucro bruto estimado</span><b style="color:#16a34a">+R$ ${brl(totalProfit)}</b></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      ${missing > 0
+        ? `<button class="btn btn-disabled" style="flex:1">Mínimo ${MIN_ORDER} motos (faltam ${missing})</button>`
+        : `<a class="btn wa rp" style="flex:1" href="${waLink(msg)}" target="_blank" rel="noopener">Enviar Pedido no WhatsApp</a>`}
+      <button class="btn o" onclick="closeOrder();openQuote()">Proposta PDF</button>
+      <button class="btn o" onclick="clearCart();closeOrder()">Limpar</button>
+    </div>`;
+}
+
+function renderCart() {
+  const units = cartUnits();
+  const fab = $("#orderFab");
+  const hdrBtn = $("#hdrOrderBtn");
+  if (!units) {
+    fab.classList.remove("on");
+    if (hdrBtn) hdrBtn.style.display = "none";
+    if ($("#orderBg").classList.contains("on")) renderOrderBody();
+    return;
+  }
+
+  const tier = tierForQty(units);
+  let totalResale = 0;
+  Object.entries(cart).forEach(([id, q]) => {
+    if (!q) return;
     const p = (DATA.products || []).find(x => x.id === id);
     if (!p) return;
     const uPrice = tierPrice(p, tier);
-    if (uPrice != null) {
-      totalResale += uPrice * q;
-      if (p.price && p.price > uPrice) totalProfit += (p.price - uPrice) * q;
-    }
-    lines.push(`• ${q}x ${p.name} (${uPrice != null ? "R$ " + brl0(uPrice) + "/un" : "Sob consulta"})`);
+    if (uPrice != null) totalResale += uPrice * q;
   });
 
-  const missing = Math.max(0, MIN_ORDER - units);
-  $("#cProgFill").style.width = `${Math.min(100, Math.round((units / 40) * 100))}%`;
-
-  const nextTier = TIERS.find(t => t.min > units);
-  if (missing > 0) {
-    $("#cProgTxt").innerHTML = `Faltam <b style="color:#fbbf24">${missing} motos</b> para o pedido mínimo de 5 unidades`;
-  } else if (nextTier) {
-    const toNext = nextTier.min - units;
-    $("#cProgTxt").innerHTML = `Mínimo OK! Faltam <b style="color:#4ade80">${toNext} ${toNext === 1 ? "moto" : "motos"}</b> para ${nextTier.name} (${nextTier.desc})`;
-  } else {
-    $("#cProgTxt").innerHTML = `<b style="color:#4ade80">ÁPICE ATACADO ATINGIDO (40+ motos): maior desconto aplicado!</b>`;
+  fab.classList.add("on");
+  $("#fabCnt").textContent = units;
+  $("#fabTier").textContent = `Ver Pedido · ${tier.short}`;
+  $("#fabTotal").textContent = totalResale ? `R$ ${brl0(totalResale)}` : `${units} motos`;
+  if (hdrBtn) {
+    hdrBtn.style.display = "inline-flex";
+    $("#hdrOrderCnt").textContent = units;
   }
-  $("#cTierTxt").textContent = `${tier.name} · ${tier.label}`;
-  $("#cUnits").innerHTML = missing > 0
-    ? `<span style="color:#fbbf24">${units} / ${MIN_ORDER}</span>`
-    : `<span style="color:#4ade80">${units} motos</span>`;
-  $("#cTotal").textContent = totalResale ? `R$ ${brl(totalResale)}` : "Sob consulta";
-  $("#cProfit").textContent = `R$ ${brl(totalProfit)}`;
-
-  const msg = `Olá! Gostaria de fazer um *Pedido de Revenda (Atacado)* pela Tabela Progressiva L1MA Motors:\n*Categoria:* ${tier.name} (${tier.label}) · *Total:* ${units} unidades\n\n${lines.join("\n")}\n\n*Valor total do lote:* ${totalResale ? "R$ " + brl(totalResale) : "Sob consulta"}\nPode confirmar a disponibilidade e faturamento?`;
-  const waBtn = $("#cWaBtn");
-  if (missing > 0) {
-    waBtn.classList.add("btn-disabled");
-    waBtn.textContent = `Mínimo ${MIN_ORDER} motos (faltam ${missing})`;
-    waBtn.removeAttribute("href");
-  } else {
-    waBtn.classList.remove("btn-disabled");
-    waBtn.textContent = "Enviar Pedido no WhatsApp";
-    waBtn.href = waLink(msg);
-  }
+  if ($("#orderBg").classList.contains("on")) renderOrderBody();
 }
 
 let detPhotos = [], detIdx = 0;
