@@ -14,15 +14,16 @@
 body{padding-bottom:32px}
 .b2b-badge{display:inline-flex;align-items:center;gap:6px;background:var(--cs);color:var(--c);border:1px solid #f3554033;font-size:11px;font-weight:800;letter-spacing:1px;padding:6px 12px;border-radius:99px;text-transform:uppercase;white-space:nowrap}
 
-/* Escala Progressiva (Compact Pill Strip) */
-.tier-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px auto 0;padding:12px 16px;background:var(--soft);border:1px solid var(--line);border-radius:16px}
-.tier-lbl{font-size:13px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px}
-.tier-lbl span{font-size:12px;font-weight:700;color:#16a34a;background:#ecfdf5;padding:3px 9px;border-radius:99px}
-.tier-pills{display:flex;gap:6px;flex-wrap:wrap}
-.tier-pill{padding:7px 13px;border-radius:99px;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:#fff;color:var(--mut);transition:.15s}
-.tier-pill:hover{border-color:var(--c);color:var(--ink)}
-.tier-pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tier-pill.best.on{background:#16a34a;border-color:#16a34a}
+/* Barra Automática de Desconto Progressivo */
+.tier-strip{margin:24px auto 0;padding:16px 20px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 16px rgba(0,0,0,.02)}
+.tier-strip-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.tier-msg{font-size:13.5px;font-weight:700;color:var(--ink)}
+.tier-msg b{color:#16a34a}
+.tier-cur{font-size:12px;font-weight:800;color:#16a34a;background:#ecfdf5;padding:4px 11px;border-radius:99px}
+.tier-track-bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.tier-track-fill{height:100%;background:linear-gradient(90deg,var(--c),#16a34a);border-radius:99px;transition:width .35s var(--ease)}
+.tier-marks{display:flex;justify-content:space-between;margin-top:8px;font-size:11.5px;font-weight:700;color:var(--mut);gap:6px;flex-wrap:wrap}
+.tier-marks span.on{color:#16a34a;font-weight:800}
 
 /* View switcher & B2B card extensions */
 .view-sw{display:inline-flex;background:var(--soft);padding:4px;border-radius:30px;border:1px solid var(--line)}
@@ -209,8 +210,12 @@ tbody tr:hover{background:#fafbfd}
  </div>
 
  <section class="tier-strip" id="escala">
-  <div class="tier-lbl">Tamanho do lote <span id="tierModeLabel">5 a 9 motos</span></div>
-  <div class="tier-pills" id="tierGrid"></div>
+  <div class="tier-strip-top">
+   <div class="tier-msg" id="tierMsg">Quanto mais motos no pedido, menor o valor unitário — chegue a 40+ para economizar R$ 400/moto.</div>
+   <span class="tier-cur" id="tierModeLabel">5–9 motos (Inicial)</span>
+  </div>
+  <div class="tier-track-bar"><div class="tier-track-fill" id="tierFill" style="width:12%"></div></div>
+  <div class="tier-marks" id="tierMarks"></div>
  </section>
 
  <section id="catalogo">
@@ -435,9 +440,7 @@ function tierForQty(qty) {
   return TIERS[0];
 }
 function activeTier() {
-  const u = cartUnits();
-  if (u > 0) return tierForQty(u);
-  return TIERS.find(t => t.id === previewTierId) || TIERS[0];
+  return tierForQty(cartUnits());
 }
 function tierPrice(p, tier = activeTier()) {
   if (p.resalePrice == null) return null;
@@ -529,14 +532,29 @@ function renderTiers() {
   const cur = activeTier();
   $("#thTier").textContent = cur.short;
   $("#tierModeLabel").textContent = u > 0
-    ? `${u} ${u === 1 ? "moto" : "motos"} (${cur.short})`
-    : cur.label;
-  $("#tierGrid").innerHTML = TIERS.map(t => {
-    const isOn = t.id === cur.id;
-    return `<button class="tier-pill ${t.best ? "best" : ""} ${isOn ? "on" : ""}" onclick="selectTier('${t.id}')">${t.short}${t.best ? " · Melhor preço" : ""}</button>`;
+    ? `${u} ${u === 1 ? "moto" : "motos"} · ${cur.short}`
+    : `${cur.short} · Inicial`;
+
+  const pct = Math.min(100, Math.max(8, Math.round((u / 40) * 100)));
+  $("#tierFill").style.width = `${pct}%`;
+
+  const next = TIERS.find(t => t.min > u);
+  if (u === 0) {
+    $("#tierMsg").innerHTML = `Quanto mais motos você adiciona ao pedido, <b>menor o preço de todas</b> — até <b>-R$ 400/moto</b> em 40+ unidades.`;
+  } else if (u < MIN_ORDER) {
+    $("#tierMsg").innerHTML = `Adicione mais <b>${MIN_ORDER - u} ${MIN_ORDER - u === 1 ? "moto" : "motos"}</b> para o mínimo (5) · Em 10 motos já cai <b>R$ 100/un</b>.`;
+  } else if (next) {
+    const falta = next.min - u;
+    $("#tierMsg").innerHTML = `Desconto atual: <b>${cur.desc}</b> · Adicione mais <b>${falta} ${falta === 1 ? "moto" : "motos"}</b> para desbloquear <b>${next.short} (${next.desc})</b>!`;
+  } else {
+    $("#tierMsg").innerHTML = `<b>Desconto máximo desbloqueado (40+ motos):</b> menor preço aplicado em todas as unidades!`;
+  }
+
+  $("#tierMarks").innerHTML = TIERS.map(t => {
+    const reached = u >= t.min || (t.first && u > 0);
+    return `<span class="${reached ? "on" : ""}">${t.short} (${t.first ? "Base" : t.desc.replace("Economize ", "-")})</span>`;
   }).join("");
 }
-function selectTier(id) { previewTierId = id; render(); }
 
 function toggleCmp(id) {
   const i = cmpIds.indexOf(id);
@@ -566,6 +584,7 @@ function render() {
   $("#gridList").innerHTML = showVitrine ? list.map(p => {
     const qty = cart[p.id] || 0;
     const unitVal = tierPrice(p, tier);
+    const bestVal = tierPrice(p, TIERS[4]);
     const m = marginInfo(p, unitVal);
     const imgSrc = p.image || p.photos?.[0] || "/icon.svg";
     const feat = (p.specs || []).slice(0, 2).map(s => s[0]).join(" · ") || p.sub;
@@ -591,6 +610,7 @@ function render() {
             ${p.price != null ? `<div class="old-price-wrap"><span class="old-price">Varejo <b>R$ ${brl0(p.price)}</b></span>${m ? `<span class="disc-val">Lucro +R$ ${brl0(m.diff)}</span>` : ""}</div>` : ""}
             <div class="lbl">Revenda (${tier.short})</div>
             <div class="v">${unitVal != null ? `<small>R$</small> ${brl0(unitVal)}` : "Sob consulta"}</div>
+            ${bestVal != null && !tier.best ? `<div style="font-size:11.5px;font-weight:700;color:#16a34a;margin-top:2px">Em 40+ un.: R$ ${brl0(bestVal)}/un</div>` : ""}
           </div>
           ${unitVal != null ? `<div class="inst" style="text-align:right"><b>${maxN()}x</b> R$ ${brl(calcParc(unitVal, maxN()))}</div>` : ""}
         </div>
@@ -612,6 +632,7 @@ function render() {
   $("#tblBody").innerHTML = !showVitrine ? list.map(p => {
     const qty = cart[p.id] || 0;
     const unitVal = tierPrice(p, tier);
+    const bestVal = tierPrice(p, TIERS[4]);
     const m = marginInfo(p, unitVal);
     const p36 = unitVal != null ? calcParc(unitVal, maxN()) : null;
     const imgSrc = p.image || p.photos?.[0] || "/icon.svg";
