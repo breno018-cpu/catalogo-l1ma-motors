@@ -176,8 +176,8 @@ tbody tr:hover{background:#f3f4f6}
 .cta-end.cta-phone{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;text-align:left;padding:40px 42px;overflow:hidden;position:relative}
 .cta-phone-txt p{margin:12px 0 24px;max-width:480px}
 .cta-phone-btns{display:flex;gap:12px;flex-wrap:wrap}
-.phone3d-stage{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:430px;width:100%}
-#iphone3dCanvas{width:100%;max-width:380px;height:430px;display:block;cursor:grab;touch-action:pan-y}
+.phone3d-stage{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:420px;width:100%}
+#iphone3dCanvas{width:100%;max-width:480px;height:420px;display:block;cursor:grab;touch-action:pan-y}
 #iphone3dCanvas:active{cursor:grabbing}
 .phone3d-hint{font-size:11px;font-weight:700;color:rgba(255,255,255,.55);letter-spacing:.6px;text-transform:uppercase;margin-top:4px}
 
@@ -398,7 +398,7 @@ tbody tr:hover{background:#f3f4f6}
   </div>
   <div class="phone3d-stage">
    <canvas id="iphone3dCanvas"></canvas>
-   <div class="phone3d-hint">Arraste para girar o iPhone 3D</div>
+   <div class="phone3d-hint">iPhone 18 Pro Max & Galaxy S26 Ultra · Arraste para girar 360°</div>
   </div>
  </section>
 </div>
@@ -1239,8 +1239,8 @@ $("#mParChips").addEventListener("click", e => {
 
 setInterval(() => { heroIdx++; renderHeroStage(); }, 5500);
 
-/* Real-time Three.js 3D iPhone Pro Max Renderer */
-(function initIphone3D() {
+/* Real-time Three.js 3D Dual Flagship Renderer: iPhone 18 Pro Max + Samsung S26 Ultra */
+(function initPhones3D() {
   const canvas = $("#iphone3dCanvas");
   if (!canvas) return;
   const s = document.createElement("script");
@@ -1251,14 +1251,14 @@ setInterval(() => { heroIdx++; renderHeroStage(); }, 5500);
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
+    renderer.toneMappingExposure = 1.22;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
-    camera.position.set(0, 0, 8.6);
+    const camera = new THREE.PerspectiveCamera(34, (canvas.clientWidth || 420) / (canvas.clientHeight || 420), 0.1, 100);
+    camera.position.set(0, 0, 9.6);
 
     const resize = () => {
-      const w = canvas.clientWidth || 320, h = canvas.clientHeight || 400;
+      const w = canvas.clientWidth || 420, h = canvas.clientHeight || 420;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -1266,20 +1266,19 @@ setInterval(() => { heroIdx++; renderHeroStage(); }, 5500);
     resize();
     window.addEventListener("resize", resize);
 
-    // Studio Lighting
-    scene.add(new THREE.AmbientLight(0xffffff, 1.3));
-    const key = new THREE.DirectionalLight(0xffffff, 2.4);
+    scene.add(new THREE.AmbientLight(0xffffff, 1.35));
+    const key = new THREE.DirectionalLight(0xffffff, 2.5);
     key.position.set(5, 7, 6);
     scene.add(key);
     const rim = new THREE.DirectionalLight(0xff443a, 1.8);
     rim.position.set(-6, 2, -4);
     scene.add(rim);
-    const fill = new THREE.DirectionalLight(0x93c5fd, 1.1);
+    const fill = new THREE.DirectionalLight(0x93c5fd, 1.2);
     fill.position.set(4, -5, 4);
     scene.add(fill);
 
-    const phone = new THREE.Group();
-    scene.add(phone);
+    const duo = new THREE.Group();
+    scene.add(duo);
 
     function roundedRectShape(w, h, r) {
       const sh = new THREE.Shape();
@@ -1296,133 +1295,159 @@ setInterval(() => { heroIdx++; renderHeroStage(); }, 5500);
       return sh;
     }
 
-    // Titanium Natural Chassis
-    const bodyGeo = new THREE.ExtrudeGeometry(roundedRectShape(2.15, 4.45, 0.34), {
-      depth: 0.22, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.025, bevelSegments: 4, curveSegments: 24
-    });
-    bodyGeo.center();
-    const titaniumMat = new THREE.MeshStandardMaterial({ color: 0xbab4a8, metalness: 0.88, roughness: 0.24 });
-    phone.add(new THREE.Mesh(bodyGeo, titaniumMat));
+    function makeScreenTex(isUltra) {
+      const scrC = document.createElement("canvas");
+      scrC.width = 512; scrC.height = 1024;
+      const ctx = scrC.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 512, 1024);
 
-    // Side Buttons (Titanium)
-    const btnGeoL = new THREE.BoxGeometry(0.05, 0.34, 0.07);
-    [-0.95, -0.45, 0.55].forEach((y, idx) => {
-      const b = new THREE.Mesh(idx === 2 ? new THREE.BoxGeometry(0.05, 0.2, 0.07) : btnGeoL, titaniumMat);
-      b.position.set(-1.11, y, 0);
-      phone.add(b);
-    });
-    const pwrBtn = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.52, 0.07), titaniumMat);
-    pwrBtn.position.set(1.11, 0.35, 0);
-    phone.add(pwrBtn);
+      if (isUltra) {
+        // Tiny centered punch-hole for Galaxy S26 Ultra
+        ctx.fillStyle = "#08090c";
+        ctx.beginPath(); ctx.arc(256, 36, 13, 0, Math.PI * 2); ctx.fill();
+      } else {
+        // Dynamic Island for iPhone 18 Pro Max
+        ctx.fillStyle = "#08090c";
+        ctx.beginPath(); ctx.roundRect(176, 26, 160, 42, 21); ctx.fill();
+        ctx.fillStyle = "#1e3a8a";
+        ctx.beginPath(); ctx.arc(306, 47, 9, 0, Math.PI * 2); ctx.fill();
+      }
 
-    // Front OLED Screen Canvas Texture
-    const scrC = document.createElement("canvas");
-    scrC.width = 512; scrC.height = 1024;
-    const ctx = scrC.getContext("2d");
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, 512, 1024);
+      ctx.fillStyle = "#0a0a0a";
+      ctx.font = "900 32px Inter,sans-serif";
+      ctx.fillText(isUltra ? "MEU PEDIDO" : "L1MA ATACADO", 34, 128);
+      ctx.fillStyle = "#e10600";
+      ctx.fillRect(34, 144, 70, 5);
+      ctx.fillStyle = "#ecfdf5";
+      ctx.beginPath(); ctx.roundRect(344, 98, 134, 38, 19); ctx.fill();
+      ctx.fillStyle = "#16a34a";
+      ctx.font = "800 20px Inter,sans-serif";
+      ctx.fillText("40+ MOTOS", 360, 124);
 
-    // Dynamic Island
-    ctx.fillStyle = "#08090c";
-    ctx.beginPath(); ctx.roundRect(176, 26, 160, 42, 21); ctx.fill();
-    ctx.fillStyle = "#1e3a8a";
-    ctx.beginPath(); ctx.arc(306, 47, 9, 0, Math.PI * 2); ctx.fill();
+      const items = isUltra
+        ? [["Quatro E", "10 un. · Lote 40+", "R$ 2.890"], ["Foston X1", "15 un. · Lote 40+", "R$ 1.890"], ["Drift Kart", "15 un. · Lote 40+", "R$ 2.000"]]
+        : [["Foston GTX", "15 un. · Lote 40+", "R$ 7.890"], ["GOAT Passion", "15 un. · Lote 40+", "R$ 7.890"], ["Toky01", "10 un. · Lote 40+", "R$ 8.400"]];
 
-    // App Header
-    ctx.fillStyle = "#0a0a0a";
-    ctx.font = "900 32px Inter,sans-serif";
-    ctx.fillText("L1MA ATACADO", 34, 130);
-    ctx.fillStyle = "#e10600";
-    ctx.fillRect(34, 146, 70, 5);
-    ctx.fillStyle = "#ecfdf5";
-    ctx.beginPath(); ctx.roundRect(350, 100, 128, 38, 19); ctx.fill();
-    ctx.fillStyle = "#16a34a";
-    ctx.font = "800 20px Inter,sans-serif";
-    ctx.fillText("40+ MOTOS", 364, 126);
+      items.forEach((it, idx) => {
+        const y = 186 + idx * 142;
+        ctx.fillStyle = "#f5f6fa";
+        ctx.beginPath(); ctx.roundRect(30, y, 452, 122, 24); ctx.fill();
+        ctx.strokeStyle = "#e5e7eb"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = "#111827"; ctx.font = "800 25px Inter,sans-serif";
+        ctx.fillText(it[0], 54, y + 48);
+        ctx.fillStyle = "#6b7280"; ctx.font = "600 20px Inter,sans-serif";
+        ctx.fillText(it[1], 54, y + 84);
+        ctx.fillStyle = "#16a34a"; ctx.font = "900 27px Inter,sans-serif";
+        ctx.fillText(it[2], 338, y + 68);
+      });
 
-    // Order Items
-    const items = [
-      ["Foston Elétrica GTX", "15 un. · Lote 40+", "R$ 7.890"],
-      ["GOAT Passion", "15 un. · Lote 40+", "R$ 7.890"],
-      ["Conduzzn Toky01", "10 un. · Lote 40+", "R$ 8.400"]
-    ];
-    items.forEach((it, idx) => {
-      const y = 186 + idx * 142;
-      ctx.fillStyle = "#f5f6fa";
-      ctx.beginPath(); ctx.roundRect(30, y, 452, 122, 24); ctx.fill();
-      ctx.strokeStyle = "#e5e7eb"; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = "#111827"; ctx.font = "800 25px Inter,sans-serif";
-      ctx.fillText(it[0], 54, y + 48);
-      ctx.fillStyle = "#6b7280"; ctx.font = "600 20px Inter,sans-serif";
-      ctx.fillText(it[1], 54, y + 84);
-      ctx.fillStyle = "#16a34a"; ctx.font = "900 27px Inter,sans-serif";
-      ctx.fillText(it[2], 338, y + 68);
-    });
+      ctx.fillStyle = "#0a0a0d";
+      ctx.beginPath(); ctx.roundRect(30, 626, 452, 180, 28); ctx.fill();
+      ctx.fillStyle = "#9ca3af"; ctx.font = "700 20px Inter,sans-serif";
+      ctx.fillText(isUltra ? "DESCONTO PROGRESSIVO ATIVO" : "ECONOMIA MÁXIMA APLICADA", 56, 676);
+      ctx.fillStyle = "#4ade80"; ctx.font = "900 42px Inter,sans-serif";
+      ctx.fillText("-R$ 400 / MOTO", 56, 732);
+      ctx.fillStyle = "#ffffff"; ctx.font = "700 22px Inter,sans-serif";
+      ctx.fillText(isUltra ? "Envio imediato WhatsApp" : "Total do lote: 40 unidades", 56, 776);
 
-    // Dark Summary Box
-    ctx.fillStyle = "#0a0a0d";
-    ctx.beginPath(); ctx.roundRect(30, 626, 452, 180, 28); ctx.fill();
-    ctx.fillStyle = "#9ca3af"; ctx.font = "700 20px Inter,sans-serif";
-    ctx.fillText("ECONOMIA MÁXIMA APLICADA", 56, 676);
-    ctx.fillStyle = "#4ade80"; ctx.font = "900 42px Inter,sans-serif";
-    ctx.fillText("-R$ 400 / MOTO", 56, 732);
-    ctx.fillStyle = "#ffffff"; ctx.font = "700 22px Inter,sans-serif";
-    ctx.fillText("Total do lote: 40 unidades", 56, 776);
+      ctx.fillStyle = "#25d366";
+      ctx.beginPath(); ctx.roundRect(30, 846, 452, 92, 24); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.font = "800 26px Inter,sans-serif";
+      ctx.fillText("Enviar Pedido no WhatsApp", 90, 902);
 
-    // WhatsApp CTA
-    ctx.fillStyle = "#25d366";
-    ctx.beginPath(); ctx.roundRect(30, 846, 452, 92, 24); ctx.fill();
-    ctx.fillStyle = "#ffffff"; ctx.font = "800 26px Inter,sans-serif";
-    ctx.fillText("Enviar Pedido no WhatsApp", 90, 902);
-
-    const scrTex = new THREE.CanvasTexture(scrC);
-    scrTex.colorSpace = THREE.SRGBColorSpace;
-    const scrGeo = new THREE.ShapeGeometry(roundedRectShape(2.02, 4.30, 0.27), 20);
-    // Normalize UVs for ShapeGeometry
-    const pos = scrGeo.attributes.position;
-    const uvs = new Float32Array(pos.count * 2);
-    for (let i = 0; i < pos.count; i++) {
-      uvs[i * 2] = (pos.getX(i) + 1.01) / 2.02;
-      uvs[i * 2 + 1] = (pos.getY(i) + 2.15) / 4.30;
+      const tex = new THREE.CanvasTexture(scrC);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
     }
-    scrGeo.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
-    const scrMat = new THREE.MeshStandardMaterial({ map: scrTex, roughness: 0.14, metalness: 0.05 });
-    const scrMesh = new THREE.Mesh(scrGeo, scrMat);
-    scrMesh.position.z = 0.145;
-    phone.add(scrMesh);
 
-    // Back Matte Glass + Pro Max Triple Camera Plateau
-    const backMat = new THREE.MeshStandardMaterial({ color: 0x3b3834, metalness: 0.35, roughness: 0.55 });
-    const backMesh = new THREE.Mesh(scrGeo, backMat);
-    backMesh.rotation.y = Math.PI;
-    backMesh.position.z = -0.145;
-    phone.add(backMesh);
+    function buildPhone(isUltra) {
+      const grp = new THREE.Group();
+      const radius = isUltra ? 0.08 : 0.34;
+      const w = isUltra ? 2.08 : 2.05;
+      const h = isUltra ? 4.38 : 4.32;
 
-    const camBumpGeo = new THREE.ExtrudeGeometry(roundedRectShape(0.95, 0.98, 0.18), { depth: 0.06, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 3 });
-    camBumpGeo.center();
-    const camBump = new THREE.Mesh(camBumpGeo, new THREE.MeshStandardMaterial({ color: 0x4b4742, metalness: 0.5, roughness: 0.3 }));
-    camBump.position.set(0.45, 1.52, -0.16);
-    phone.add(camBump);
+      const bodyGeo = new THREE.ExtrudeGeometry(roundedRectShape(w, h, radius), {
+        depth: 0.21, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.02, bevelSegments: 4, curveSegments: 20
+      });
+      bodyGeo.center();
+      const frameMat = new THREE.MeshStandardMaterial({
+        color: isUltra ? 0x2b2e36 : 0xbab4a8,
+        metalness: 0.88,
+        roughness: isUltra ? 0.28 : 0.22
+      });
+      grp.add(new THREE.Mesh(bodyGeo, frameMat));
 
-    const lensRingMat = new THREE.MeshStandardMaterial({ color: 0xc2bcb0, metalness: 0.92, roughness: 0.18 });
-    const lensGlassMat = new THREE.MeshStandardMaterial({ color: 0x090d16, metalness: 0.95, roughness: 0.05 });
-    [[0.66, 1.73], [0.66, 1.31], [0.24, 1.52]].forEach(([lx, ly]) => {
-      const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.07, 24), lensRingMat);
-      ring.rotation.x = Math.PI / 2;
-      ring.position.set(lx, ly, -0.20);
-      phone.add(ring);
-      const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.08, 24), lensGlassMat);
-      glass.rotation.x = Math.PI / 2;
-      glass.position.set(lx, ly, -0.205);
-      phone.add(glass);
-    });
+      const scrGeo = new THREE.ShapeGeometry(roundedRectShape(w - 0.12, h - 0.14, Math.max(0.04, radius - 0.06)), 20);
+      const pos = scrGeo.attributes.position;
+      const uvs = new Float32Array(pos.count * 2);
+      for (let i = 0; i < pos.count; i++) {
+        uvs[i * 2] = (pos.getX(i) + (w - 0.12) / 2) / (w - 0.12);
+        uvs[i * 2 + 1] = (pos.getY(i) + (h - 0.14) / 2) / (h - 0.14);
+      }
+      scrGeo.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
+      const scrMesh = new THREE.Mesh(scrGeo, new THREE.MeshStandardMaterial({ map: makeScreenTex(isUltra), roughness: 0.14, metalness: 0.05 }));
+      scrMesh.position.z = 0.135;
+      grp.add(scrMesh);
 
-    let rotY = -0.38, rotX = 0.08, dragging = false, px = 0, py = 0;
+      const backMat = new THREE.MeshStandardMaterial({
+        color: isUltra ? 0x1a1c22 : 0x3b3834,
+        metalness: 0.38,
+        roughness: 0.52
+      });
+      const backMesh = new THREE.Mesh(scrGeo, backMat);
+      backMesh.rotation.y = Math.PI;
+      backMesh.position.z = -0.135;
+      grp.add(backMesh);
+
+      const ringMat = new THREE.MeshStandardMaterial({ color: isUltra ? 0x4b5563 : 0xc2bcb0, metalness: 0.92, roughness: 0.18 });
+      const glassMat = new THREE.MeshStandardMaterial({ color: 0x090d16, metalness: 0.95, roughness: 0.05 });
+
+      if (isUltra) {
+        // Galaxy S26 Ultra floating vertical quad lenses
+        [[0.58, 1.65, 0.17], [0.58, 1.22, 0.17], [0.58, 0.79, 0.17], [0.16, 1.43, 0.11]].forEach(([lx, ly, rad]) => {
+          const ring = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, 0.06, 24), ringMat);
+          ring.rotation.x = Math.PI / 2; ring.position.set(lx, ly, -0.155);
+          grp.add(ring);
+          const gl = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.72, rad * 0.72, 0.07, 24), glassMat);
+          gl.rotation.x = Math.PI / 2; gl.position.set(lx, ly, -0.16);
+          grp.add(gl);
+        });
+      } else {
+        // iPhone 18 Pro Max triangular Pro camera plateau
+        const bumpGeo = new THREE.ExtrudeGeometry(roundedRectShape(0.92, 0.94, 0.18), { depth: 0.05, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 3 });
+        bumpGeo.center();
+        const bump = new THREE.Mesh(bumpGeo, new THREE.MeshStandardMaterial({ color: 0x4b4742, metalness: 0.5, roughness: 0.3 }));
+        bump.position.set(0.44, 1.46, -0.15);
+        grp.add(bump);
+        [[0.64, 1.66], [0.64, 1.26], [0.24, 1.46]].forEach(([lx, ly]) => {
+          const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.06, 24), ringMat);
+          ring.rotation.x = Math.PI / 2; ring.position.set(lx, ly, -0.185);
+          grp.add(ring);
+          const gl = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.07, 24), glassMat);
+          gl.rotation.x = Math.PI / 2; gl.position.set(lx, ly, -0.19);
+          grp.add(gl);
+        });
+      }
+      return grp;
+    }
+
+    const iphone = buildPhone(false);
+    iphone.position.set(-1.12, 0.08, 0.25);
+    iphone.rotation.y = 0.22;
+    duo.add(iphone);
+
+    const s26 = buildPhone(true);
+    s26.position.set(1.12, -0.08, -0.15);
+    s26.rotation.y = -0.26;
+    duo.add(s26);
+
+    let rotY = -0.12, rotX = 0.06, dragging = false, px = 0, py = 0;
     canvas.addEventListener("pointerdown", e => { dragging = true; px = e.clientX; py = e.clientY; canvas.setPointerCapture(e.pointerId); });
     canvas.addEventListener("pointermove", e => {
       if (!dragging) return;
       rotY += (e.clientX - px) * 0.01;
-      rotX = Math.max(-0.5, Math.min(0.5, rotX + (e.clientY - py) * 0.008));
+      rotX = Math.max(-0.45, Math.min(0.45, rotX + (e.clientY - py) * 0.008));
       px = e.clientX; py = e.clientY;
     });
     canvas.addEventListener("pointerup", () => { dragging = false; });
@@ -1431,10 +1456,11 @@ setInterval(() => { heroIdx++; renderHeroStage(); }, 5500);
     function animate() {
       requestAnimationFrame(animate);
       t += 0.015;
-      if (!dragging) rotY += Math.sin(t * 0.6) * 0.0025;
-      phone.rotation.y = rotY;
-      phone.rotation.x = rotX;
-      phone.position.y = Math.sin(t) * 0.08;
+      if (!dragging) rotY += Math.sin(t * 0.55) * 0.002;
+      duo.rotation.y = rotY;
+      duo.rotation.x = rotX;
+      iphone.position.y = 0.08 + Math.sin(t) * 0.06;
+      s26.position.y = -0.08 + Math.cos(t) * 0.06;
       renderer.render(scene, camera);
     }
     animate();
