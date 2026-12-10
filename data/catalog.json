@@ -1,6 +1,6 @@
 {
-  "version": 129,
-  "updatedAt": "2026-12-10T16:14:20.224Z",
+  "version": 130,
+  "updatedAt": "2026-12-10T16:15:31.591Z",
   "products": [
     {
       "id": "passion",
@@ -145,7 +145,7 @@
       "sortOrder": 2,
       "rotation360": null,
       "image": "/assets/quatro-0.jpg",
-      "resalePrice": 3990
+      "resalePrice": 2990
     },
     {
       "id": "toky01",
