@@ -14,25 +14,15 @@
 body{padding-bottom:32px}
 .b2b-badge{display:inline-flex;align-items:center;gap:6px;background:var(--cs);color:var(--c);border:1px solid #f3554033;font-size:11px;font-weight:800;letter-spacing:1px;padding:6px 12px;border-radius:99px;text-transform:uppercase;white-space:nowrap}
 
-/* Escala Progressiva (Clean White Dealership Style) */
-.tier-sec{margin:28px auto 0}
-.tier-bar-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
-.tier-bar-hd h3{font-size:22px;color:var(--ink)}
-.tier-live{font-size:12px;font-weight:800;background:#ecfdf5;color:#16a34a;padding:5px 12px;border-radius:99px}
-.tier-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.tier-btn{text-align:left;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;transition:.2s var(--ease)}
-.tier-btn:hover{border-color:var(--c);transform:translateY(-2px)}
-.tier-btn.on{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 12px 26px -10px rgba(0,0,0,.35)}
-.tier-btn.best.on{background:linear-gradient(135deg,#0f5132,#16a34a);border-color:#16a34a}
-.tier-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px}
-.tier-name{font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;opacity:.7}
-.tier-tag{font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:99px;background:#ecfdf5;color:#16a34a;text-transform:uppercase}
-.tier-btn.on .tier-tag{background:rgba(255,255,255,.2);color:#fff}
-.tier-qty{font-size:16px;font-weight:900;margin-bottom:2px}
-.tier-save{font-size:12px;font-weight:700;color:#16a34a}
-.tier-btn.on .tier-save{color:#bbf7d0}
-.tier-btn.first .tier-save{color:var(--mut)}
-.tier-btn.first.on .tier-save{color:#d1d5db}
+/* Escala Progressiva (Compact Pill Strip) */
+.tier-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px auto 0;padding:12px 16px;background:var(--soft);border:1px solid var(--line);border-radius:16px}
+.tier-lbl{font-size:13px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px}
+.tier-lbl span{font-size:12px;font-weight:700;color:#16a34a;background:#ecfdf5;padding:3px 9px;border-radius:99px}
+.tier-pills{display:flex;gap:6px;flex-wrap:wrap}
+.tier-pill{padding:7px 13px;border-radius:99px;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:#fff;color:var(--mut);transition:.15s}
+.tier-pill:hover{border-color:var(--c);color:var(--ink)}
+.tier-pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tier-pill.best.on{background:#16a34a;border-color:#16a34a}
 
 /* View switcher & B2B card extensions */
 .view-sw{display:inline-flex;background:var(--soft);padding:4px;border-radius:30px;border:1px solid var(--line)}
@@ -75,16 +65,8 @@ tbody tr:hover{background:#fafbfd}
 .roi-res small{display:block;font-size:11px;color:#9ca3af;text-transform:uppercase;margin-bottom:3px;font-weight:700}
 .roi-res strong{font-size:20px;font-weight:900}
 
-/* Floating Order Pill & Compare Pill */
-.cmp-bar{position:fixed;left:20px;bottom:20px;z-index:54;background:var(--ink);color:#fff;border-radius:99px;padding:10px 16px;display:none;align-items:center;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.22);font-size:12.5px;font-weight:700}
-.cmp-bar.on{display:flex}
-.order-fab{position:fixed;right:20px;bottom:20px;z-index:65;background:var(--ink);color:#fff;border-radius:99px;padding:12px 20px;display:none;align-items:center;gap:12px;box-shadow:0 14px 34px rgba(0,0,0,.28);cursor:pointer;transition:.2s var(--ease);border:1.5px solid rgba(255,255,255,.15)}
-.order-fab:hover{transform:translateY(-2px);background:#16181f}
-.order-fab.on{display:flex}
-.order-fab-cnt{background:var(--red);color:#fff;font-size:12px;font-weight:900;min-width:24px;height:24px;border-radius:99px;display:grid;place-items:center;padding:0 7px}
-.order-fab-txt{display:flex;flex-direction:column;text-align:left;line-height:1.15}
-.order-fab-txt small{font-size:10.5px;color:#aeb5c0;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
-.order-fab-txt strong{font-size:14px;font-weight:800}
+/* Header Order & Compare Buttons (No floating clutter) */
+.btn-disabled{background:#e5e7eb!important;color:#9ca3af!important;pointer-events:none;cursor:not-allowed;box-shadow:none!important}
 
 /* Order Drawer Modal */
 .ord-prog{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px}
@@ -146,15 +128,13 @@ tbody tr:hover{background:#fafbfd}
 .res-rows div{display:flex;justify-content:space-between}
 
 @media print{
-  header,.top,.hero,.trust,.tier-sec,.cat-head,#gridList,#tableBox,.roi-sec,.cta-end,footer,.order-fab,.cmp-bar{display:none!important}
+  header,.top,.hero,.trust,.tier-strip,.cat-head,#gridList,#tableBox,.roi-sec,.cta-end,footer{display:none!important}
   body{padding:0}
   .m-bg{position:static;background:#fff;display:block!important;padding:0}
   .m-box{box-shadow:none;max-width:100%;max-height:none;padding:0}
   .m-x,.no-print{display:none!important}
 }
 @media (max-width:980px){
-  .tier-grid{grid-template-columns:repeat(2,1fr)}
-  .tier-grid .tier-btn:last-child{grid-column:span 2}
   .roi-sec,.det-top{grid-template-columns:1fr}
   .vol-mini{grid-template-columns:repeat(2,1fr)}
 }
@@ -182,8 +162,7 @@ tbody tr:hover{background:#fafbfd}
    <a href="#simulador-lucro" class="tab">Simular Lucro</a>
   </nav>
   <div class="hcta">
-   <button class="btn o rp" id="hdrOrderBtn" onclick="openOrder()" style="display:none;min-height:42px;padding:8px 14px">Ver Pedido (<span id="hdrOrderCnt">0</span>)</button>
-   <span class="b2b-badge">Atacado B2B</span>
+   <button class="btn k rp" id="hdrOrderBtn" onclick="openOrder()" style="min-height:42px;padding:8px 16px">Pedido (<span id="hdrOrderCnt">0</span>)</button>
    <a class="btn c rp" id="waTopBtn" target="_blank" rel="noopener">Atendimento Atacado</a>
   </div>
  </div>
@@ -229,15 +208,9 @@ tbody tr:hover{background:#fafbfd}
   <div><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div><b>Estoque Pronta Entrega</b><span>Envio e retirada imediatos</span></div></div>
  </div>
 
- <section class="tier-sec" id="escala">
-  <div class="tier-bar-hd">
-   <div>
-    <div class="kick">DESCONTO PROGRESSIVO</div>
-    <h3 class="disp">Escolha o tamanho do lote</h3>
-   </div>
-   <span class="tier-live" id="tierModeLabel">Lote Inicial · 5 a 9 motos</span>
-  </div>
-  <div class="tier-grid" id="tierGrid"></div>
+ <section class="tier-strip" id="escala">
+  <div class="tier-lbl">Tamanho do lote <span id="tierModeLabel">5 a 9 motos</span></div>
+  <div class="tier-pills" id="tierGrid"></div>
  </section>
 
  <section id="catalogo">
@@ -258,6 +231,7 @@ tbody tr:hover{background:#fafbfd}
      <button class="on" data-view="vitrine">Vitrine</button>
      <button data-view="table">Tabela</button>
     </div>
+    <button class="btn-mini on" id="cmpBtn" onclick="openCompare()" style="display:none">Comparar (<span id="cmpCount">0</span>)</button>
     <div class="search">
      <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
      <input id="q" type="search" placeholder="Buscar modelo...">
@@ -328,21 +302,6 @@ tbody tr:hover{background:#fafbfd}
 </div>
 
 <footer><div class="wrap"><div class="logo">L<i>1</i>MA MOTORS<small>MULTIMARCAS</small></div><div>Portal Exclusivo para Revendedores<br>© 2026 L1MA Motors Multimarcas</div></div></footer>
-
-<div class="cmp-bar" id="cmpBar">
- <span id="cmpCount">0/3</span>
- <button class="btn c" style="padding:6px 14px;min-height:0;font-size:12px" onclick="openCompare()">Comparar</button>
- <button style="color:#9ca3af;font-size:16px;font-weight:800" onclick="clearCompare()">×</button>
-</div>
-
-<button class="order-fab" id="orderFab" onclick="openOrder()">
- <span class="order-fab-cnt" id="fabCnt">0</span>
- <div class="order-fab-txt">
-  <small id="fabTier">Ver Pedido</small>
-  <strong id="fabTotal">R$ 0,00</strong>
- </div>
- <svg class="i" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
-</button>
 
 <div class="m-bg" id="orderBg" onclick="if(event.target===this)closeOrder()">
  <div class="m-box" style="max-width:640px">
@@ -570,15 +529,11 @@ function renderTiers() {
   const cur = activeTier();
   $("#thTier").textContent = cur.short;
   $("#tierModeLabel").textContent = u > 0
-    ? `${cur.name} · ${u} ${u === 1 ? "moto" : "motos"} no pedido`
-    : `${cur.name} · ${cur.label}`;
+    ? `${u} ${u === 1 ? "moto" : "motos"} (${cur.short})`
+    : cur.label;
   $("#tierGrid").innerHTML = TIERS.map(t => {
     const isOn = t.id === cur.id;
-    return `<button class="tier-btn rp ${t.best ? "best" : ""} ${t.first ? "first" : ""} ${isOn ? "on" : ""}" onclick="selectTier('${t.id}')">
-      <div class="tier-top"><span class="tier-name">${t.name}</span>${t.best ? `<span class="tier-tag">Melhor Preço</span>` : ""}</div>
-      <div class="tier-qty">${t.label}</div>
-      <div class="tier-save">${t.desc}</div>
-    </button>`;
+    return `<button class="tier-pill ${t.best ? "best" : ""} ${isOn ? "on" : ""}" onclick="selectTier('${t.id}')">${t.short}${t.best ? " · Melhor preço" : ""}</button>`;
   }).join("");
 }
 function selectTier(id) { previewTierId = id; render(); }
@@ -685,8 +640,11 @@ function render() {
     </tr>`;
   }).join("") : "";
 
-  $("#cmpBar").classList.toggle("on", cmpIds.length > 0);
-  $("#cmpCount").textContent = `${cmpIds.length}/3`;
+  const cmpBtn = $("#cmpBtn");
+  if (cmpBtn) {
+    cmpBtn.style.display = cmpIds.length > 0 ? "inline-flex" : "none";
+    $("#cmpCount").textContent = cmpIds.length;
+  }
   renderCart();
 }
 
@@ -789,32 +747,24 @@ function renderOrderBody() {
 
 function renderCart() {
   const units = cartUnits();
-  const fab = $("#orderFab");
   const hdrBtn = $("#hdrOrderBtn");
-  if (!units) {
-    fab.classList.remove("on");
-    if (hdrBtn) hdrBtn.style.display = "none";
-    if ($("#orderBg").classList.contains("on")) renderOrderBody();
-    return;
-  }
-
-  const tier = tierForQty(units);
-  let totalResale = 0;
-  Object.entries(cart).forEach(([id, q]) => {
-    if (!q) return;
-    const p = (DATA.products || []).find(x => x.id === id);
-    if (!p) return;
-    const uPrice = tierPrice(p, tier);
-    if (uPrice != null) totalResale += uPrice * q;
-  });
-
-  fab.classList.add("on");
-  $("#fabCnt").textContent = units;
-  $("#fabTier").textContent = `Ver Pedido · ${tier.short}`;
-  $("#fabTotal").textContent = totalResale ? `R$ ${brl0(totalResale)}` : `${units} motos`;
   if (hdrBtn) {
-    hdrBtn.style.display = "inline-flex";
-    $("#hdrOrderCnt").textContent = units;
+    if (!units) {
+      hdrBtn.innerHTML = `Pedido (0)`;
+    } else {
+      const tier = tierForQty(units);
+      let totalResale = 0;
+      Object.entries(cart).forEach(([id, q]) => {
+        if (!q) return;
+        const p = (DATA.products || []).find(x => x.id === id);
+        if (!p) return;
+        const uPrice = tierPrice(p, tier);
+        if (uPrice != null) totalResale += uPrice * q;
+      });
+      hdrBtn.innerHTML = totalResale
+        ? `Pedido (${units}) · R$ ${brl0(totalResale)}`
+        : `Pedido (${units})`;
+    }
   }
   if ($("#orderBg").classList.contains("on")) renderOrderBody();
 }
