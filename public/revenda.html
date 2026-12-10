@@ -31,6 +31,16 @@ body{padding-bottom:32px}
 .view-sw button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.06)}
 
 .card-b2b-actions{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card-tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px}
+.card-tier{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:5px 3px;text-align:center;line-height:1.15;transition:.15s}
+.card-tier small{display:block;font-size:9.5px;font-weight:700;color:var(--mut)}
+.card-tier b{display:block;font-size:11px;font-weight:800;color:var(--ink);margin-top:2px}
+.card-tier.on{background:var(--ink);border-color:var(--ink)}
+.card-tier.on small{color:#cbd5e1}
+.card-tier.on b{color:#fff}
+.card-tier.best b{color:#16a34a}
+.card-tier.best.on{background:#16a34a;border-color:#16a34a}
+.card-tier.best.on small,.card-tier.best.on b{color:#fff}
 .qty-ctrl{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
 .qty-ctrl button{width:30px;height:32px;display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--ink)}
 .qty-ctrl button:hover{background:var(--soft)}
@@ -584,11 +594,14 @@ function render() {
   $("#gridList").innerHTML = showVitrine ? list.map(p => {
     const qty = cart[p.id] || 0;
     const unitVal = tierPrice(p, tier);
-    const bestVal = tierPrice(p, TIERS[4]);
     const m = marginInfo(p, unitVal);
     const imgSrc = p.image || p.photos?.[0] || "/icon.svg";
     const feat = (p.specs || []).slice(0, 2).map(s => s[0]).join(" · ") || p.sub;
     const isCmp = cmpIds.includes(p.id);
+    const tiersHtml = p.resalePrice != null ? `<div class="card-tiers">${TIERS.map(t => {
+      const tp = tierPrice(p, t);
+      return `<div class="card-tier ${t.best ? "best" : ""} ${t.id === tier.id ? "on" : ""}"><small>${t.short.replace(" un.", "")}</small><b>${brl0(tp)}</b></div>`;
+    }).join("")}</div>` : "";
     return `<article class="card">
       <div class="ph" onclick="openDet('${esc(p.id)}')">
         <img src="${esc(imgSrc)}" alt="${esc(p.name)}" loading="lazy">
@@ -610,10 +623,10 @@ function render() {
             ${p.price != null ? `<div class="old-price-wrap"><span class="old-price">Varejo <b>R$ ${brl0(p.price)}</b></span>${m ? `<span class="disc-val">Lucro +R$ ${brl0(m.diff)}</span>` : ""}</div>` : ""}
             <div class="lbl">Revenda (${tier.short})</div>
             <div class="v">${unitVal != null ? `<small>R$</small> ${brl0(unitVal)}` : "Sob consulta"}</div>
-            ${bestVal != null && !tier.best ? `<div style="font-size:11.5px;font-weight:700;color:#16a34a;margin-top:2px">Em 40+ un.: R$ ${brl0(bestVal)}/un</div>` : ""}
           </div>
           ${unitVal != null ? `<div class="inst" style="text-align:right"><b>${maxN()}x</b> R$ ${brl(calcParc(unitVal, maxN()))}</div>` : ""}
         </div>
+        ${tiersHtml}
         <div class="card-b2b-actions">
           <div style="display:flex;gap:6px">
             <button class="btn-mini" onclick="openDet('${esc(p.id)}')">Detalhes</button>
