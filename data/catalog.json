@@ -1,6 +1,6 @@
 {
-  "version": 128,
-  "updatedAt": "2026-12-08T18:44:20.101Z",
+  "version": 129,
+  "updatedAt": "2026-12-10T16:14:20.224Z",
   "products": [
     {
       "id": "passion",
@@ -74,7 +74,8 @@
       "disc": "A autonomia varia conforme peso, percurso e condições de uso. Consulte a loja para condições de garantia e disponibilidade das cores.",
       "sortOrder": 1,
       "rotation360": null,
-      "image": "/assets/passion-0.jpg"
+      "image": "/assets/passion-0.jpg",
+      "resalePrice": 7990
     },
     {
       "id": "quatro-e",
@@ -143,7 +144,8 @@
       "disc": "A autonomia varia conforme peso, percurso e condições de uso. Consulte a loja para mais informações e disponibilidade das cores.",
       "sortOrder": 2,
       "rotation360": null,
-      "image": "/assets/quatro-0.jpg"
+      "image": "/assets/quatro-0.jpg",
+      "resalePrice": 3990
     },
     {
       "id": "toky01",
@@ -203,7 +205,8 @@
       "disc": "A autonomia varia conforme peso, percurso e condições de uso. Consulte a loja para condições de garantia e disponibilidade.",
       "sortOrder": 3,
       "rotation360": null,
-      "image": "/assets/toky-0.jpg"
+      "image": "/assets/toky-0.jpg",
+      "resalePrice": 8500
     },
     {
       "id": "vegas",
@@ -251,7 +254,8 @@
       "disc": "A autonomia varia conforme peso, percurso e condições de uso. Consulte a loja para condições de garantia e disponibilidade.",
       "sortOrder": 4,
       "rotation360": null,
-      "image": "/assets/vegas-0.jpg"
+      "image": "/assets/vegas-0.jpg",
+      "resalePrice": 8990
     },
     {
       "id": "foston-1000",
@@ -310,7 +314,8 @@
       "store_id": "all",
       "store_name": "Todas as Lojas",
       "autoSyncStock": true,
-      "image": "/assets/foston1000-0.jpg"
+      "image": "/assets/foston1000-0.jpg",
+      "resalePrice": 5500
     },
     {
       "id": "foston-x1",
@@ -370,7 +375,8 @@
       "disc": "Consulte a loja para indicação de idade, condições de uso, garantia e disponibilidade.",
       "sortOrder": 6,
       "rotation360": null,
-      "image": "/assets/fostonx1-0.jpg"
+      "image": "/assets/fostonx1-0.jpg",
+      "resalePrice": 1990
     },
     {
       "id": "foston-gtx",
@@ -440,7 +446,8 @@
       "store_id": "all",
       "store_name": "Todas as Lojas",
       "autoSyncStock": true,
-      "image": "/assets/foston-gtx-0.jpg"
+      "image": "/assets/foston-gtx-0.jpg",
+      "resalePrice": 7990
     },
     {
       "id": "atv-200",
@@ -498,7 +505,9 @@
       "rotation360": null,
       "store_id": "all",
       "store_name": "Todas as Lojas",
-      "image": "/assets/atv200-0.jpg"
+      "image": "/assets/atv200-0.jpg",
+      "resalePrice": 23000,
+      "resaleActive": true
     },
     {
       "id": "quad-125",
@@ -556,7 +565,9 @@
       "rotation360": null,
       "store_id": "all",
       "store_name": "Todas as Lojas",
-      "image": "/assets/quad125-0.jpg"
+      "image": "/assets/quad125-0.jpg",
+      "resalePrice": 13900,
+      "resaleActive": true
     },
     {
       "id": "kart",
@@ -604,7 +615,9 @@
       "store_id": "all",
       "store_name": "Todas as Lojas",
       "image": "/assets/kart-0.jpg",
-      "autoSyncStock": true
+      "autoSyncStock": true,
+      "resalePrice": 2990,
+      "resaleActive": true
     },
     {
       "id": "drift",
@@ -649,7 +662,8 @@
       "store_id": "all",
       "store_name": "Todas as Lojas",
       "image": "/assets/drift-0.jpg",
-      "autoSyncStock": true
+      "autoSyncStock": true,
+      "resalePrice": 2100
     },
     {
       "id": "shineray-jet-125ss-efi",
