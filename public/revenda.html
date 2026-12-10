@@ -50,20 +50,23 @@ body{padding-bottom:32px}
 .btn-mini:hover{border-color:var(--c);color:var(--c)}
 .btn-mini.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-/* Table view */
-.tbl-box{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:none}
+/* Table view (Clean Dealership Data Table) */
+.tbl-box{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:none;box-shadow:0 10px 30px rgba(0,0,0,.04)}
 .tbl-box.on{display:block}
 .tbl-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
-thead th{background:#fafbfc;color:var(--mut);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;padding:14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-tbody td{padding:13px 14px;border-bottom:1px solid #f0f2f5;vertical-align:middle}
+thead th{background:#0a0a0a;color:#fff;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;padding:14px 16px;text-align:left;white-space:nowrap}
+tbody td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:nth-child(even){background:#fafbfc}
 tbody tr:last-child td{border-bottom:0}
-tbody tr:hover{background:#fafbfd}
-.prod-cell{display:flex;align-items:center;gap:12px;min-width:220px;cursor:pointer}
-.prod-cell img{width:56px;height:44px;border-radius:10px;object-fit:contain;background:#f7f8fa;padding:4px;border:1px solid var(--line);flex-shrink:0}
+tbody tr:hover{background:#f3f4f6}
+.prod-cell{display:flex;align-items:center;gap:14px;min-width:230px;cursor:pointer}
+.prod-cell img{width:72px;height:54px;border-radius:12px;object-fit:contain;background:#fff;padding:4px;border:1px solid var(--line);flex-shrink:0}
+.tbl-price-main{font-size:16px;font-weight:900;color:var(--ink);white-space:nowrap}
+.tbl-price-best{display:block;font-size:11px;font-weight:700;color:#16a34a;margin-top:2px;white-space:nowrap}
 .st-pill{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;white-space:nowrap}
 .st-ok{background:#ecfdf5;color:#16a34a}.st-low{background:#fffbeb;color:#d97706}.st-out{background:#fee2e2;color:#b91c1c}
-.margin-pill{display:inline-flex;flex-direction:column;background:#ecfdf5;color:#16a34a;padding:4px 9px;border-radius:8px;font-size:12px;font-weight:800;white-space:nowrap}
+.margin-pill{display:inline-flex;flex-direction:column;background:#ecfdf5;color:#16a34a;padding:5px 10px;border-radius:9px;font-size:12px;font-weight:800;white-space:nowrap}
 .margin-pill small{font-size:10.5px;opacity:.85}
 
 /* ROI Section */
@@ -76,8 +79,29 @@ tbody tr:hover{background:#fafbfd}
 .roi-res small{display:block;font-size:11px;color:#9ca3af;text-transform:uppercase;margin-bottom:3px;font-weight:700}
 .roi-res strong{font-size:20px;font-weight:900}
 
-/* Header Order & Compare Buttons (No floating clutter) */
+/* Expandable Bottom-Right Mini Cart */
 .btn-disabled{background:#e5e7eb!important;color:#9ca3af!important;pointer-events:none;cursor:not-allowed;box-shadow:none!important}
+.mini-cart{position:fixed;right:16px;bottom:16px;z-index:75;display:none;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 48px rgba(0,0,0,.22);overflow:hidden;width:360px;max-width:calc(100vw - 24px);transition:.22s var(--ease)}
+.mini-cart.on{display:flex}
+.mini-cart:not(.open){width:auto;border-radius:99px;background:var(--ink);color:#fff;border-color:rgba(255,255,255,.15)}
+.mc-pill{display:flex;align-items:center;gap:11px;padding:11px 18px;cursor:pointer;white-space:nowrap}
+.mini-cart.open .mc-pill{display:none}
+.mc-badge{background:var(--red);color:#fff;font-size:12px;font-weight:900;min-width:24px;height:24px;border-radius:99px;display:grid;place-items:center;padding:0 7px}
+.mc-panel{display:none;flex-direction:column}
+.mini-cart.open .mc-panel{display:flex}
+.mc-hd{background:var(--ink);color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mc-hd b{font-size:14px;font-weight:800}
+.mc-hd button{color:#fff;font-size:13px;font-weight:700;background:rgba(255,255,255,.14);padding:5px 10px;border-radius:8px}
+.mc-body{padding:14px}
+.mc-list{display:grid;gap:8px;max-height:220px;overflow-y:auto;margin-bottom:12px}
+.mc-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:var(--soft);border-radius:12px;border:1px solid var(--line)}
+.mc-row-l{display:flex;align-items:center;gap:8px;min-width:0}
+.mc-row-l img{width:40px;height:32px;object-fit:contain;background:#fff;border-radius:7px;padding:2px;flex-shrink:0}
+.mc-row-l div{min-width:0}
+.mc-row-l b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-row-l small{font-size:11px;color:var(--mut);font-weight:600}
+.mc-tot{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);margin-bottom:10px;font-size:13.5px}
+.mc-tot strong{font-size:17px;color:#16a34a;font-weight:900}
 
 /* Order Drawer Modal */
 .ord-prog{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px}
@@ -286,7 +310,6 @@ tbody tr:hover{background:#fafbfd}
      <button class="chip on" data-cat="all">Todos</button>
      <button class="chip" data-cat="ele">Elétricas</button>
      <button class="chip" data-cat="off">Off-road</button>
-     <button class="chip" data-cat="semi">Semi-novos</button>
     </div>
     <div class="view-sw" id="viewSw">
      <button class="on" data-view="vitrine">Vitrine</button>
@@ -370,6 +393,24 @@ tbody tr:hover{background:#fafbfd}
 
 <footer><div class="wrap"><div class="logo">L<i>1</i>MA MOTORS<small>MULTIMARCAS</small></div><div>Portal Exclusivo para Revendedores<br>© 2026 L1MA Motors Multimarcas</div></div></footer>
 
+<div class="mini-cart" id="miniCart">
+ <div class="mc-pill" onclick="toggleMiniCart(true)">
+  <span class="mc-badge" id="mcCnt">0</span>
+  <div style="text-align:left;line-height:1.15">
+   <small style="display:block;font-size:10px;color:#aeb5c0;font-weight:700;text-transform:uppercase">Ver Pedido</small>
+   <strong id="mcTotalPill" style="font-size:13.5px">R$ 0,00</strong>
+  </div>
+  <svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg>
+ </div>
+ <div class="mc-panel">
+  <div class="mc-hd">
+   <b id="mcTitle">Seu Pedido (0 motos)</b>
+   <button onclick="toggleMiniCart(false)">Minimizar ▼</button>
+  </div>
+  <div class="mc-body" id="mcBody"></div>
+ </div>
+</div>
+
 <div class="m-bg" id="orderBg" onclick="if(event.target===this)closeOrder()">
  <div class="m-box" style="max-width:640px">
   <div class="m-hd">
@@ -452,7 +493,7 @@ const brl = v => Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits:
 const brl0 = v => Math.round(Number(v || 0)).toLocaleString("pt-BR");
 const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 
-const CAT_LABELS = { ele: "Elétricas", off: "Off-road", semi: "Semi-novos" };
+const CAT_LABELS = { ele: "Elétricas", off: "Off-road" };
 const MIN_ORDER = 5;
 const TIERS = [
   { id: "t5",  min: 5,  max: 9,   delta: 300,  name: "Lote Inicial",      label: "5 a 9 motos",   short: "5–9 un.",  desc: "Pedido mínimo", first: true },
@@ -511,7 +552,7 @@ function tierPrice(p, tier = activeTier()) {
 
 function visibleProducts() {
   return (DATA.products || []).filter(p => {
-    if (p.cat === "shineray") return false;
+    if (p.cat === "shineray" || p.cat === "semi") return false;
     if (p.resaleActive === false) return false;
     if (p.resaleActive === true) return true;
     return p.active !== false || p.resalePrice != null;
@@ -709,13 +750,14 @@ function render() {
         </div>
       </td>
       <td>${stockBadge(p)}</td>
-      <td>${unitVal != null ? `<b style="color:#16a34a;font-size:15px">R$ ${brl0(unitVal)}</b>` : `<span style="color:var(--mut)">Consulta</span>`}</td>
+      <td>${unitVal != null ? `<div class="tbl-price-main">R$ ${brl0(unitVal)}</div>${!tier.best && bestVal != null ? `<span class="tbl-price-best">40+ un.: R$ ${brl0(bestVal)}</span>` : ""}` : `<span style="color:var(--mut)">Consulta</span>`}</td>
       <td>${p.price != null ? `<b>R$ ${brl0(p.price)}</b>` : "—"}</td>
       <td>${m ? `<div class="margin-pill">+R$ ${brl0(m.diff)}<small>${m.pct.toFixed(0)}% lucro</small></div>` : "—"}</td>
       <td>${p36 != null ? `<b>${maxN()}x R$ ${brl(p36)}</b>` : "—"}</td>
       <td>
         <div style="display:flex;gap:6px;align-items:center">
           <button class="btn-mini" onclick="openDet('${esc(p.id)}')">Detalhes</button>
+          ${unitVal != null ? `<button class="btn-mini" onclick="openSim('${esc(p.id)}')">Simular</button>` : ""}
           <div class="qty-ctrl">
             <button onclick="setQty('${esc(p.id)}', -1)">−</button>
             <input type="number" min="0" value="${qty}" onchange="setExactQty('${esc(p.id)}', this.value)" aria-label="Quantidade">
@@ -831,27 +873,79 @@ function renderOrderBody() {
     </div>`;
 }
 
+function toggleMiniCart(open) {
+  $("#miniCart").classList.toggle("open", open);
+}
+
 function renderCart() {
   const units = cartUnits();
   const hdrBtn = $("#hdrOrderBtn");
-  if (hdrBtn) {
-    if (!units) {
-      hdrBtn.innerHTML = `Pedido (0)`;
-    } else {
-      const tier = tierForQty(units);
-      let totalResale = 0;
-      Object.entries(cart).forEach(([id, q]) => {
-        if (!q) return;
-        const p = (DATA.products || []).find(x => x.id === id);
-        if (!p) return;
-        const uPrice = tierPrice(p, tier);
-        if (uPrice != null) totalResale += uPrice * q;
-      });
-      hdrBtn.innerHTML = totalResale
-        ? `Pedido (${units}) · R$ ${brl0(totalResale)}`
-        : `Pedido (${units})`;
-    }
+  const mc = $("#miniCart");
+
+  if (!units) {
+    if (hdrBtn) hdrBtn.innerHTML = `Pedido (0)`;
+    if (mc) { mc.classList.remove("on"); mc.classList.remove("open"); }
+    if ($("#orderBg").classList.contains("on")) renderOrderBody();
+    return;
   }
+
+  const tier = tierForQty(units);
+  const missing = Math.max(0, MIN_ORDER - units);
+  const pct = Math.min(100, Math.round((units / 40) * 100));
+  let totalResale = 0, totalProfit = 0;
+  const lines = [];
+
+  const rowsHtml = Object.entries(cart).filter(([, q]) => q > 0).map(([id, q]) => {
+    const p = (DATA.products || []).find(x => x.id === id);
+    if (!p) return "";
+    const uPrice = tierPrice(p, tier);
+    const sub = uPrice != null ? uPrice * q : 0;
+    totalResale += sub;
+    if (uPrice != null && p.price && p.price > uPrice) totalProfit += (p.price - uPrice) * q;
+    lines.push(`• ${q}x ${p.name} (${uPrice != null ? "R$ " + brl0(uPrice) + "/un" : "Sob consulta"})`);
+    return `<div class="mc-row">
+      <div class="mc-row-l">
+        <img src="${esc(p.image || p.photos?.[0] || "/icon.svg")}" alt="">
+        <div><b>${esc(p.name)}</b><small>${uPrice != null ? `R$ ${brl0(uPrice)}/un · R$ ${brl0(sub)}` : "Consulta"}</small></div>
+      </div>
+      <div class="qty-ctrl">
+        <button onclick="setQty('${esc(p.id)}', -1)">−</button>
+        <input type="number" min="0" value="${q}" onchange="setExactQty('${esc(p.id)}', this.value)" style="width:28px">
+        <button onclick="setQty('${esc(p.id)}', 1)">+</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  if (hdrBtn) {
+    hdrBtn.innerHTML = totalResale
+      ? `Pedido (${units}) · R$ ${brl0(totalResale)}`
+      : `Pedido (${units})`;
+  }
+
+  if (mc) {
+    mc.classList.add("on");
+    $("#mcCnt").textContent = units;
+    $("#mcTotalPill").textContent = totalResale ? `${units} motos · R$ ${brl0(totalResale)}` : `${units} motos`;
+    $("#mcTitle").textContent = `Seu Pedido (${units} ${units === 1 ? "moto" : "motos"})`;
+    const msg = `Olá! Gostaria de fazer um *Pedido de Revenda (Atacado)* pela Tabela Progressiva L1MA Motors:\n*Categoria:* ${tier.name} (${tier.label}) · *Total:* ${units} unidades\n\n${lines.join("\n")}\n\n*Valor total do lote:* ${totalResale ? "R$ " + brl(totalResale) : "Sob consulta"}\nPode confirmar a disponibilidade e faturamento?`;
+    $("#mcBody").innerHTML = `
+      <div class="ord-prog" style="margin-bottom:10px;padding:9px 11px">
+        <div class="ord-prog-top" style="font-size:11px"><span>${missing > 0 ? `Faltam <b style="color:#d97706">${missing}</b> p/ mínimo (5)` : `Faixa: <b>${tier.short}</b>`}</span><span>${units}/40+</span></div>
+        <div class="ord-prog-bar"><div class="ord-prog-fill" style="width:${pct}%"></div></div>
+      </div>
+      <div class="mc-list">${rowsHtml}</div>
+      <div class="mc-tot"><span>Total do lote</span><strong>${totalResale ? "R$ " + brl(totalResale) : "Sob consulta"}</strong></div>
+      <div style="display:grid;gap:6px">
+        ${missing > 0
+          ? `<button class="btn btn-disabled" style="width:100%;min-height:40px">Mínimo ${MIN_ORDER} motos (faltam ${missing})</button>`
+          : `<a class="btn wa rp" style="width:100%;min-height:40px" href="${waLink(msg)}" target="_blank" rel="noopener">Enviar no WhatsApp</a>`}
+        <div style="display:flex;gap:6px">
+          <button class="btn o" style="flex:1;min-height:36px;padding:6px 10px;font-size:12px" onclick="openQuote()">Proposta PDF</button>
+          <button class="btn o" style="min-height:36px;padding:6px 10px;font-size:12px" onclick="clearCart()">Limpar</button>
+        </div>
+      </div>`;
+  }
+
   if ($("#orderBg").classList.contains("on")) renderOrderBody();
 }
 
