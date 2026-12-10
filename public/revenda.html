@@ -138,17 +138,40 @@ tbody tr.is-out{opacity:.6}
 .res-rows{display:grid;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
 .res-rows div{display:flex;justify-content:space-between}
 .empty{padding:48px 20px;text-align:center;color:var(--mut);font-size:14px}
+.prod-click{cursor:pointer}.prod-click:hover .prod-name{color:var(--red)}
+.min-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,84,73,.18);border:1px solid rgba(255,84,73,.4);color:#ffb4af;font-size:12px;font-weight:800;padding:5px 11px;border-radius:99px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.btn-disabled{background:#3a3e47!important;color:#aeb5c0!important;pointer-events:none;cursor:not-allowed}
+
+/* Detail Modal */
+.modal.wide{max-width:780px}
+.det-top{display:grid;grid-template-columns:280px 1fr;gap:18px;margin-bottom:18px}
+.det-main-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#f4f5f7}
+.det-thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.det-thumbs img{width:48px;height:48px;border-radius:8px;object-fit:cover;border:2px solid transparent;cursor:pointer;opacity:.75}
+.det-thumbs img.on,.det-thumbs img:hover{border-color:var(--ink);opacity:1}
+.det-specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+.det-spec{background:var(--soft);padding:8px 10px;border-radius:10px}
+.det-spec small{display:block;font-size:11px;color:var(--mut)}
+.det-spec b{font-size:13px}
+.det-feat{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.det-feat span{font-size:11.5px;font-weight:600;background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:99px}
+.rates-box{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px}
+.rates-hd{background:#fafbfc;padding:10px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800}
+.rates-grid{max-height:260px;overflow-y:auto}
+.rates-grid table{font-size:12.5px}
+.rates-grid th,.rates-grid td{padding:7px 12px}
 
 @media (max-width:860px){
   .card-box{display:none}
   .mob-list{display:grid}
   .hero-box h1{font-size:22px}
+  .det-top{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 <div class="topbar">
-  ÁREA EXCLUSIVA B2B · <span>L1MA MOTORS ATACADO</span> · CONDIÇÕES ESPECIAIS PARA REVENDEDORES
+  ÁREA EXCLUSIVA B2B · <span>L1MA MOTORS MULTIMARCAS</span> · PEDIDO MÍNIMO DE <span>5 MOTOS</span>
 </div>
 
 <header>
@@ -167,10 +190,12 @@ tbody tr.is-out{opacity:.6}
   <section class="hero">
     <div class="hero-box">
       <div>
+        <div class="min-pill">Pedido mínimo: 5 motos</div>
         <h1 class="disp">Tabela de Preços para Revendedores</h1>
-        <p>Consulte valores exclusivos de atacado, margem estimada sobre o preço sugerido de varejo e simule parcelamento na Tabela Price (2,30% a.m. em até 36x).</p>
+        <p>Linha Multimarcas exclusiva para atacado (pedido mínimo de 5 unidades). Consulte preços de revenda, margem sobre o varejo, detalhes técnicos e todas as parcelas no cartão (Price 2,30% a.m. até 36x).</p>
       </div>
       <div class="kpis">
+        <div class="kpi"><small>Pedido Mínimo</small><strong style="color:#ff6854">5 motos</strong></div>
         <div class="kpi"><small>Modelos</small><strong id="kTotal">0</strong></div>
         <div class="kpi"><small>Com Tabela</small><strong id="kPriced">0</strong></div>
         <div class="kpi"><small>Pronta Entrega</small><strong id="kReady">0</strong></div>
@@ -220,7 +245,7 @@ tbody tr.is-out{opacity:.6}
 <div class="cart-bar" id="cartBar">
   <div class="cart-in">
     <div class="cart-stats">
-      <div><small>Unidades no pedido</small><strong id="cUnits">0 motos</strong></div>
+      <div><small>Unidades (mín. 5 motos)</small><strong id="cUnits">0 / 5 motos</strong></div>
       <div><small>Total Revenda (à vista)</small><strong id="cTotal" style="color:#4ade80">R$ 0,00</strong></div>
       <div><small>Lucro Bruto Estimado</small><strong id="cProfit">R$ 0,00</strong></div>
     </div>
@@ -228,6 +253,19 @@ tbody tr.is-out{opacity:.6}
       <button class="btn btn-out" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.25)" onclick="clearCart()">Limpar</button>
       <a class="btn btn-green" id="cWaBtn" target="_blank" rel="noopener">Enviar Pedido no WhatsApp</a>
     </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="detBg" onclick="if(event.target===this)closeDet()">
+  <div class="modal wide">
+    <div class="modal-hd">
+      <div>
+        <small id="dCat" style="color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.6px">Multimarcas</small>
+        <h2 id="dTitle">Modelo</h2>
+      </div>
+      <button class="close-btn" onclick="closeDet()">×</button>
+    </div>
+    <div id="detBody"></div>
   </div>
 </div>
 
@@ -377,7 +415,7 @@ function render() {
     const imgSrc = p.image || p.photos?.[0] || "/icon.svg";
     return `<tr class="${p.stock === 0 ? "is-out" : ""}">
       <td>
-        <div class="prod-cell">
+        <div class="prod-cell prod-click" onclick="openDet('${esc(p.id)}')" title="Clique para ver detalhes e tabela de cartão">
           <img src="${esc(imgSrc)}" alt="${esc(p.name)}" loading="lazy">
           <div>
             <div class="prod-name">${esc(p.name)}</div>
@@ -392,6 +430,7 @@ function render() {
       <td>${p36 != null ? `<div class="parc-info">${maxN()}x R$ ${brl(p36)}<small>Price 2,30% a.m.</small></div>` : `<span style="color:var(--mut)">—</span>`}</td>
       <td>
         <div class="act-row">
+          <button class="btn-sim" onclick="openDet('${esc(p.id)}')">Detalhes</button>
           ${baseVal != null ? `<button class="btn-sim" onclick="openSim('${esc(p.id)}')">Simular</button>` : ""}
           <div class="qty-ctrl">
             <button onclick="setQty('${esc(p.id)}', -1)">−</button>
@@ -410,7 +449,7 @@ function render() {
     const p36 = baseVal ? calcParc(baseVal, maxN()) : null;
     const imgSrc = p.image || p.photos?.[0] || "/icon.svg";
     return `<div class="mob-card">
-      <div class="mob-top">
+      <div class="mob-top prod-click" onclick="openDet('${esc(p.id)}')">
         <img src="${esc(imgSrc)}" alt="${esc(p.name)}" loading="lazy">
         <div style="flex:1">
           <div class="prod-name">${esc(p.name)}</div>
@@ -425,7 +464,10 @@ function render() {
         <div><small>Cartão ${maxN()}x</small><strong>${p36 != null ? `R$ ${brl(p36)}` : "—"}</strong></div>
       </div>
       <div class="mob-foot">
-        ${baseVal != null ? `<button class="btn-sim" onclick="openSim('${esc(p.id)}')">Simular Cartão</button>` : `<span></span>`}
+        <div style="display:flex;gap:6px">
+          <button class="btn-sim" onclick="openDet('${esc(p.id)}')">Detalhes</button>
+          ${baseVal != null ? `<button class="btn-sim" onclick="openSim('${esc(p.id)}')">Simular</button>` : ""}
+        </div>
         <div class="qty-ctrl">
           <button onclick="setQty('${esc(p.id)}', -1)">−</button>
           <span>${qty}</span>
@@ -467,12 +509,92 @@ function renderCart() {
     lines.push(`• ${q}x ${p.name} (${p.resalePrice ? "R$ " + brl0(p.resalePrice) + "/un" : "Sob consulta"})`);
   });
 
-  $("#cUnits").textContent = `${units} ${units === 1 ? "moto" : "motos"}`;
+  const MIN_ORDER = 5;
+  const missing = Math.max(0, MIN_ORDER - units);
+  $("#cUnits").innerHTML = missing > 0
+    ? `<span style="color:#fbbf24">${units} / ${MIN_ORDER} (faltam ${missing})</span>`
+    : `<span style="color:#4ade80">${units} motos · mínimo OK</span>`;
   $("#cTotal").textContent = totalResale ? `R$ ${brl(totalResale)}` : "Sob consulta";
   $("#cProfit").textContent = `R$ ${brl(totalProfit)}`;
 
-  const msg = `Olá! Gostaria de fazer um *Pedido de Revenda (Atacado)* pela Tabela de Revendedores L1MA Motors:\n\n${lines.join("\n")}\n\n*Total estimado:* ${totalResale ? "R$ " + brl(totalResale) : "Sob consulta"}\nPode confirmar a disponibilidade e faturamento?`;
-  $("#cWaBtn").href = waLink(msg);
+  const msg = `Olá! Gostaria de fazer um *Pedido de Revenda (Atacado)* pela Tabela de Revendedores L1MA Motors (${units} unidades):\n\n${lines.join("\n")}\n\n*Total estimado:* ${totalResale ? "R$ " + brl(totalResale) : "Sob consulta"}\nPode confirmar a disponibilidade e faturamento?`;
+  const waBtn = $("#cWaBtn");
+  if (missing > 0) {
+    waBtn.classList.add("btn-disabled");
+    waBtn.textContent = `Mínimo ${MIN_ORDER} motos (faltam ${missing})`;
+    waBtn.removeAttribute("href");
+  } else {
+    waBtn.classList.remove("btn-disabled");
+    waBtn.textContent = "Enviar Pedido no WhatsApp";
+    waBtn.href = waLink(msg);
+  }
+}
+
+function closeDet() { $("#detBg").classList.remove("on"); }
+function openDet(id) {
+  const p = (DATA.products || []).find(x => x.id === id);
+  if (!p) return;
+  const photos = (p.photos && p.photos.length ? p.photos : [p.image || "/icon.svg"]).filter(Boolean);
+  const m = marginInfo(p);
+  const cardBase = p.resalePrice != null ? p.resalePrice : p.price;
+  const isResaleBase = p.resalePrice != null;
+  const dr = DATA.config?.debitRate ?? 1.98;
+  const df = DATA.config?.debitFactor ?? (1 / (1 - dr / 100));
+  const mi = DATA.config?.monthlyInterestRate ?? 2.3;
+  const i = mi / 100;
+
+  let cardRows = "";
+  if (cardBase != null) {
+    const debTot = cardBase * df;
+    cardRows += `<tr><td><b>Débito</b></td><td>${String(dr).replace(".", ",")}%</td><td>${df.toFixed(6).replace(".", ",")}</td><td><b>R$ ${brl(debTot)}</b></td><td>R$ ${brl(debTot)}</td><td>R$ ${brl(debTot - cardBase)}</td></tr>`;
+    for (let n = 1; n <= maxN(); n++) {
+      const f = i / (1 - Math.pow(1 + i, -n));
+      const pv = cardBase * f;
+      const tot = pv * n;
+      cardRows += `<tr><td><b>${n}x</b></td><td>${mi.toFixed(2).replace(".", ",")}% a.m.</td><td>${f.toFixed(6).replace(".", ",")}</td><td><b>R$ ${brl(pv)}</b></td><td>R$ ${brl(tot)}</td><td>R$ ${brl(tot - cardBase)}</td></tr>`;
+    }
+  }
+
+  $("#dCat").textContent = `${CAT_LABELS[p.cat] || p.cat} · ${p.sub || "Moto"} · ${p.id}`;
+  $("#dTitle").textContent = p.name;
+  $("#detBody").innerHTML = `
+    <div class="det-top">
+      <div>
+        <img id="dMainImg" class="det-main-img" src="${esc(photos[0])}" alt="${esc(p.name)}">
+        ${photos.length > 1 ? `<div class="det-thumbs">${photos.map((ph, idx) => `<img src="${esc(ph)}" class="${idx === 0 ? "on" : ""}" onclick="$('#dMainImg').src=this.src;$$('.det-thumbs img').forEach(x=>x.classList.remove('on'));this.classList.add('on')">`).join("")}</div>` : ""}
+      </div>
+      <div>
+        <div style="margin-bottom:10px">${stockBadge(p)}</div>
+        <p style="font-size:13.5px;color:var(--mut);line-height:1.55;margin-bottom:12px">${esc(p.desc || "Consulte disponibilidade e condições de faturamento para revenda.")}</p>
+        <div class="mob-grid" style="margin-bottom:12px">
+          <div><small>Preço Revenda (Atacado)</small><strong style="color:var(--green);font-size:16px">${p.resalePrice != null ? `R$ ${brl0(p.resalePrice)},00` : "Sob consulta"}</strong></div>
+          <div><small>Sugerido Varejo</small><strong style="font-size:16px">${p.price != null ? `R$ ${brl0(p.price)},00` : "—"}</strong></div>
+          <div><small>Margem Estimada</small><strong style="color:var(--green)">${m ? `+R$ ${brl0(m.diff)} (${m.pct.toFixed(1).replace(".", ",")}%)` : "—"}</strong></div>
+          <div><small>Pix à vista (Revenda)</small><strong>${p.resalePrice != null ? `R$ ${brl0(p.resalePrice)},00` : "Sob consulta"}</strong></div>
+        </div>
+        ${p.specs?.length ? `<div class="det-specs">${p.specs.map(s => `<div class="det-spec"><small>${esc(s[1])}</small><b>${esc(s[0])}</b></div>`).join("")}</div>` : ""}
+        ${p.feat?.length ? `<div class="det-feat">${p.feat.map(f => `<span>${esc(f)}</span>`).join("")}</div>` : ""}
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${p.resalePrice != null ? `<button class="btn btn-dark" onclick="closeDet();openSim('${esc(p.id)}')">Simular com Entrada</button>` : ""}
+          <button class="btn btn-green" onclick="setQty('${esc(p.id)}',1);closeDet()">+ Adicionar ao Pedido (${cart[p.id] || 0})</button>
+        </div>
+      </div>
+    </div>
+    ${cardBase != null ? `
+    <div class="rates-box">
+      <div class="rates-hd">
+        <span>Tabela no Cartão com Taxas (Débito + 1x a ${maxN()}x)</span>
+        <small style="color:${isResaleBase ? "var(--green)" : "var(--amber)"};font-weight:700">${isResaleBase ? `Base: Revenda R$ ${brl0(cardBase)},00` : `Base: Varejo R$ ${brl0(cardBase)},00 (revenda sob consulta)`}</small>
+      </div>
+      <div class="rates-grid">
+        <table>
+          <thead><tr><th>Parcela</th><th>Taxa</th><th>Fator</th><th>Valor Parcela</th><th>Total c/ Taxas</th><th>Acréscimo</th></tr></thead>
+          <tbody>${cardRows}</tbody>
+        </table>
+      </div>
+    </div>` : ""}
+  `;
+  $("#detBg").classList.add("on");
 }
 
 function openSim(id) {
