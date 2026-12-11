@@ -1,6 +1,6 @@
 {
-  "version": 131,
-  "updatedAt": "2026-12-10T16:46:07.898Z",
+  "version": 132,
+  "updatedAt": "2026-12-11T16:45:47.907Z",
   "products": [
     {
       "id": "passion",
@@ -93,7 +93,7 @@
       "promo": {
         "label": "R$ 1.000 OFF"
       },
-      "desc": "Praticidade para a sua rotina, com cesta dianteira, pedais e compartimento frontal. Uma elétrica compacta para os seus deslocamentos do dia a dia.",
+      "desc": "Praticidade para a sua rotina com motor de 1.000 W, bateria de lítio, cesta dianteira, pedais e compartimento frontal. Uma elétrica compacta e ágil para os seus deslocamentos do dia a dia.",
       "img": "quatro",
       "photos": [
         "/assets/quatro-0.jpg",
@@ -123,8 +123,12 @@
       ],
       "specs": [
         [
-          "500 W",
+          "1.000 W",
           "Potência do motor"
+        ],
+        [
+          "Lítio",
+          "Bateria"
         ],
         [
           "Até 50 km",
@@ -136,6 +140,7 @@
         ]
       ],
       "feat": [
+        "Bateria de lítio",
         "Cesta dianteira",
         "Pedais",
         "Encosto traseiro",
@@ -145,7 +150,7 @@
       "sortOrder": 2,
       "rotation360": null,
       "image": "/assets/quatro-0.jpg",
-      "resalePrice": 2990
+      "resalePrice": 3990
     },
     {
       "id": "toky01",
