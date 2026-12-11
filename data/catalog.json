@@ -1,6 +1,6 @@
 {
-  "version": 134,
-  "updatedAt": "2026-12-11T16:53:06.320Z",
+  "version": 135,
+  "updatedAt": "2026-12-11T16:58:25.386Z",
   "products": [
     {
       "id": "passion",
@@ -515,6 +515,68 @@
       "image": "/assets/goat-kn6-0.jpg",
       "resalePrice": 6990,
       "resaleActive": true
+    },
+    {
+      "id": "goat-xpower",
+      "active": true,
+      "resaleActive": true,
+      "cat": "ele",
+      "sub": "Scooter",
+      "brand": "L1MA MOTORS",
+      "name": "GOAT X-Power",
+      "price": null,
+      "oldPrice": null,
+      "resalePrice": 7990,
+      "installments": true,
+      "stock": null,
+      "readyDelivery": true,
+      "badge": "Lançamento",
+      "promo": null,
+      "desc": "Scooter elétrica esportiva GOAT X-Power com 1.500 W de pico e amplo compartimento central (cabe pet no meio). Farol Full LED com DRL, painel digital, encosto traseiro e suspensão dupla.",
+      "img": "goat-xpower",
+      "photos": [
+        "/assets/goat-xpower-0.jpg",
+        "/assets/goat-xpower-1.jpg",
+        "/assets/goat-xpower-2.jpg",
+        "/assets/goat-xpower-3.jpg"
+      ],
+      "colors": [
+        [
+          "Prata / Laranja",
+          "#c4c7ce",
+          0
+        ]
+      ],
+      "specs": [
+        [
+          "1.500 W (pico)",
+          "Potência do motor"
+        ],
+        [
+          "Cabe pet no meio",
+          "Espaço central"
+        ],
+        [
+          "Digital",
+          "Painel"
+        ],
+        [
+          "Dupla reforçada",
+          "Suspensão traseira"
+        ]
+      ],
+      "feat": [
+        "Compartimento central amplo (cabe pet)",
+        "Farol redondo Full LED com DRL",
+        "Suspensão traseira dupla com molas laranjas",
+        "Encosto traseiro para garupa",
+        "Painel digital completo",
+        "Rodas esportivas bicolores"
+      ],
+      "disc": "A autonomia varia conforme peso, percurso e condições de uso. Consulte a loja para garantia e disponibilidade.",
+      "sortOrder": 9,
+      "rotation360": null,
+      "image": "/assets/goat-xpower-0.jpg"
     },
     {
       "id": "atv-200",
