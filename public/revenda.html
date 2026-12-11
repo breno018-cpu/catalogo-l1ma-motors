@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>L1MA Motors Multimarcas | Portal de Revendedores</title>
+<title>EXCLUSIVO REVENDEDORES · L1MA Motors Multimarcas</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Tabela progressiva exclusiva para revendedores L1MA Motors Multimarcas (5 a 40+ motos). Preços de atacado, margem estimada e simulação em até 21x.">
 <meta property="og:site_name" content="L1MA Motors Multimarcas">
@@ -22,8 +22,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=20261111_03">
 <style>
-body{padding-bottom:32px}
-.b2b-badge{display:inline-flex;align-items:center;gap:6px;background:var(--cs);color:var(--c);border:1px solid #f3554033;font-size:11px;font-weight:800;letter-spacing:1px;padding:6px 12px;border-radius:99px;text-transform:uppercase;white-space:nowrap}
+/* Identidade Visual Exclusiva para Revendedores (Obsidian + Carmesim L1MA + Dourado B2B) */
+body.revenda-theme{
+  --c:#b91c1c;--c2:#d97706;--cs:#fef3c7;--cg:linear-gradient(135deg,#090a0f 0%,#1a1112 55%,#2c1010 100%);
+  padding-bottom:32px;
+}
+.excl-pill{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#111318,#261b12);color:#fbbf24;border:1px solid rgba(251,191,36,.45);font-size:10.5px;font-weight:900;letter-spacing:1.1px;padding:5px 12px;border-radius:99px;text-transform:uppercase;white-space:nowrap}
+.excl-pill i{width:6px;height:6px;border-radius:50%;background:#fbbf24;display:inline-block}
+.excl-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(90deg,#111318,#1f1916);color:#fff;padding:12px 18px;border-radius:16px;margin:20px 0 0;border:1px solid rgba(251,191,36,.3)}
+.excl-notice strong{color:#fbbf24;font-size:12.5px;letter-spacing:.7px;text-transform:uppercase}
+.excl-notice span{font-size:12.5px;color:#d1d5db;font-weight:600}
+.card-specs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:8px 0}
+.card-spec-item{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:6px 8px;line-height:1.2}
+.card-spec-item small{display:block;font-size:9.5px;color:var(--mut);font-weight:700;text-transform:uppercase}
+.card-spec-item b{display:block;font-size:11.5px;font-weight:800;color:var(--ink);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-feat-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.card-feat-tags span{font-size:10.5px;font-weight:600;background:#fff;border:1px solid var(--line);color:var(--mut);padding:3px 8px;border-radius:99px}
+.bdg.excl{background:linear-gradient(135deg,#111318,#261b12);color:#fbbf24;border:1px solid rgba(251,191,36,.4)}
 
 /* Barra Automática de Desconto Progressivo */
 .tier-strip{margin:24px auto 0;padding:16px 20px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 16px rgba(0,0,0,.02)}
@@ -261,22 +276,25 @@ tbody tr:hover{background:#f3f4f6}
 }
 </style>
 </head>
-<body data-cat="all">
+<body class="revenda-theme" data-cat="all">
 
 <div class="top"><div class="m">
-  <span>L1MA MOTORS MULTIMARCAS · PORTAL EXCLUSIVO PARA REVENDEDORES</span>
+  <span>ÁREA RESTRITA B2B · EXCLUSIVO PARA REVENDEDORES AUTORIZADOS L1MA MOTORS</span>
   <span>PEDIDO MÍNIMO: 5 MOTOS</span>
   <span>ESCALA PROGRESSIVA ATÉ 40+ UNIDADES</span>
   <span>PARCELAMENTO EM ATÉ 21X NA TABELA PRICE</span>
   <span>ESTOQUE A PRONTA ENTREGA</span>
-  <span>L1MA MOTORS MULTIMARCAS · PORTAL EXCLUSIVO PARA REVENDEDORES</span>
+  <span>ÁREA RESTRITA B2B · EXCLUSIVO PARA REVENDEDORES AUTORIZADOS L1MA MOTORS</span>
   <span>PEDIDO MÍNIMO: 5 MOTOS</span>
   <span>ESCALA PROGRESSIVA ATÉ 40+ UNIDADES</span>
 </div></div>
 
 <header>
  <div class="wrap hd">
-  <a href="#topo" class="logo">L<i>1</i>MA MOTORS<small>MULTIMARCAS</small></a>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+   <a href="#topo" class="logo">L<i>1</i>MA MOTORS<small>MULTIMARCAS</small></a>
+   <span class="excl-pill"><i></i>Exclusivo Revendedores</span>
+  </div>
   <div class="hcta">
    <button class="btn k rp" id="hdrOrderBtn" onclick="openOrder()" style="min-height:42px;padding:8px 16px">Pedido (<span id="hdrOrderCnt">0</span>)</button>
    <a class="btn c rp" id="waTopBtn" target="_blank" rel="noopener">Atendimento Atacado</a>
@@ -334,11 +352,15 @@ tbody tr:hover{background:#f3f4f6}
  </section>
 
  <section id="catalogo">
-  <div class="cat-head" style="margin-top:42px">
+  <div class="excl-notice">
+   <strong><i></i> Catálogo Exclusivo para Revendedores</strong>
+   <span>Tabela confidencial B2B · Pedido mínimo 5 motos · Misture modelos livremente</span>
+  </div>
+  <div class="cat-head" style="margin-top:24px">
    <div>
-    <div class="kick">LINHA MULTIMARCAS ATACADO</div>
-    <h2 class="disp">Tabela de Revendedores</h2>
-    <p>Clique em qualquer moto para ver fotos, ficha técnica e tabela completa no cartão (1x a 21x).</p>
+    <div class="kick" style="color:#b45309">EXCLUSIVO PARA REVENDEDORES · B2B</div>
+    <h2 class="disp">Tabela & Especificações de Revenda</h2>
+    <p>Confira a ficha técnica, diferenciais e preços progressivos de cada modelo exclusivos para lojistas e parceiros.</p>
    </div>
    <div class="filters">
     <div class="chips" id="catTabs">
@@ -738,7 +760,8 @@ function render() {
     const unitVal = tierPrice(p, tier);
     const m = marginInfo(p, unitVal);
     const imgSrc = p.image || p.photos?.[0] || "/icon.svg";
-    const feat = (p.specs || []).slice(0, 2).map(s => s[0]).join(" · ") || p.sub;
+    const specsList = (p.specs || []).slice(0, 4);
+    const featTags = (p.feat || []).slice(0, 3);
     const isCmp = cmpIds.includes(p.id);
     const tiersHtml = p.resalePrice != null ? `<div class="card-tiers">${TIERS.map(t => {
       const tp = tierPrice(p, t);
@@ -748,6 +771,7 @@ function render() {
       <div class="ph" onclick="openDet('${esc(p.id)}')">
         <img src="${esc(imgSrc)}" alt="${esc(p.name)}" loading="lazy" decoding="async">
         <div class="badges">
+          <span class="bdg excl">Exclusivo Revenda</span>
           <span class="bdg">${esc(CAT_LABELS[p.cat] || p.cat)}</span>
           ${p.stock === 0 ? `<span class="bdg" style="background:#d10000;color:#fff">Esgotado</span>` : ""}
         </div>
@@ -758,7 +782,8 @@ function render() {
           <button class="btn-mini ${isCmp ? "on" : ""}" style="padding:3px 8px;font-size:11px" onclick="toggleCmp('${esc(p.id)}')">${isCmp ? "✓ Comparar" : "+ Comparar"}</button>
         </div>
         <h3 class="disp" onclick="openDet('${esc(p.id)}')">${esc(p.name)}</h3>
-        <div class="card-feature">${esc(feat)}</div>
+        ${specsList.length ? `<div class="card-specs-grid">${specsList.map(s => `<div class="card-spec-item"><small>${esc(s[1])}</small><b>${esc(s[0])}</b></div>`).join("")}</div>` : ""}
+        ${featTags.length ? `<div class="card-feat-tags">${featTags.map(f => `<span>${esc(f)}</span>`).join("")}</div>` : ""}
         <div class="pr">
           <div>
             ${p.price != null ? `<div class="old-price-wrap"><span class="old-price">Varejo <b>R$ ${brl0(p.price)}</b></span>${m ? `<span class="disc-val">Lucro +R$ ${brl0(m.diff)}</span>` : ""}</div>` : ""}
