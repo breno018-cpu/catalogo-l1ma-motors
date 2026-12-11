@@ -1,6 +1,6 @@
 {
-  "version": 133,
-  "updatedAt": "2026-12-11T16:51:15.282Z",
+  "version": 134,
+  "updatedAt": "2026-12-11T16:53:06.320Z",
   "products": [
     {
       "id": "passion",
@@ -461,15 +461,13 @@
       "sub": "Bike Elétrica",
       "brand": "L1MA MOTORS",
       "name": "GOAT KN6",
-      "price": 6990,
-      "oldPrice": 7990,
+      "price": null,
+      "oldPrice": null,
       "installments": true,
       "stock": null,
       "readyDelivery": true,
       "badge": "Lançamento",
-      "promo": {
-        "label": "R$ 1.000 OFF"
-      },
+      "promo": null,
       "desc": "Estilo scrambler com quadro tubular reforçado, bateria de lítio removível, pneus fat todo-terreno, pedais assistidos com câmbio, freios a disco e suspensão dupla para cidade ou trilha.",
       "img": "goat-kn6",
       "photos": [
@@ -514,7 +512,9 @@
       "disc": "A autonomia varia conforme peso, percurso, modo de assistência e condições de uso. Consulte a loja para garantia e disponibilidade.",
       "sortOrder": 8,
       "rotation360": null,
-      "image": "/assets/goat-kn6-0.jpg"
+      "image": "/assets/goat-kn6-0.jpg",
+      "resalePrice": 6990,
+      "resaleActive": true
     },
     {
       "id": "atv-200",
