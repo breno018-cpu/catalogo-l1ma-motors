@@ -22,23 +22,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=20261111_03">
 <style>
-/* Identidade Visual Exclusiva para Revendedores (Obsidian + Carmesim L1MA + Dourado B2B) */
+/* Identidade Visual Exclusiva para Revendedores (Preto Obsidian + Vermelho L1MA) */
 body.revenda-theme{
-  --c:#b91c1c;--c2:#d97706;--cs:#fef3c7;--cg:linear-gradient(135deg,#090a0f 0%,#1a1112 55%,#2c1010 100%);
+  --c:#c8100b;--c2:#ef4444;--cs:#fef2f2;--cg:linear-gradient(135deg,#090a0f 0%,#210d0d 55%,#380e0e 100%);
   padding-bottom:32px;
 }
-.excl-pill{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#111318,#261b12);color:#fbbf24;border:1px solid rgba(251,191,36,.45);font-size:10.5px;font-weight:900;letter-spacing:1.1px;padding:5px 12px;border-radius:99px;text-transform:uppercase;white-space:nowrap}
-.excl-pill i{width:6px;height:6px;border-radius:50%;background:#fbbf24;display:inline-block}
-.excl-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(90deg,#111318,#1f1916);color:#fff;padding:12px 18px;border-radius:16px;margin:20px 0 0;border:1px solid rgba(251,191,36,.3)}
-.excl-notice strong{color:#fbbf24;font-size:12.5px;letter-spacing:.7px;text-transform:uppercase}
-.excl-notice span{font-size:12.5px;color:#d1d5db;font-weight:600}
 .card-specs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:8px 0}
 .card-spec-item{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:6px 8px;line-height:1.2}
 .card-spec-item small{display:block;font-size:9.5px;color:var(--mut);font-weight:700;text-transform:uppercase}
 .card-spec-item b{display:block;font-size:11.5px;font-weight:800;color:var(--ink);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card-feat-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
 .card-feat-tags span{font-size:10.5px;font-weight:600;background:#fff;border:1px solid var(--line);color:var(--mut);padding:3px 8px;border-radius:99px}
-.bdg.excl{background:linear-gradient(135deg,#111318,#261b12);color:#fbbf24;border:1px solid rgba(251,191,36,.4)}
 
 /* Barra Automática de Desconto Progressivo */
 .tier-strip{margin:24px auto 0;padding:16px 20px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 16px rgba(0,0,0,.02)}
@@ -291,10 +285,7 @@ tbody tr:hover{background:#f3f4f6}
 
 <header>
  <div class="wrap hd">
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-   <a href="#topo" class="logo">L<i>1</i>MA MOTORS<small>MULTIMARCAS</small></a>
-   <span class="excl-pill"><i></i>Exclusivo Revendedores</span>
-  </div>
+  <a href="#topo" class="logo">L<i>1</i>MA MOTORS<small>MULTIMARCAS</small></a>
   <div class="hcta">
    <button class="btn k rp" id="hdrOrderBtn" onclick="openOrder()" style="min-height:42px;padding:8px 16px">Pedido (<span id="hdrOrderCnt">0</span>)</button>
    <a class="btn c rp" id="waTopBtn" target="_blank" rel="noopener">Atendimento Atacado</a>
@@ -352,13 +343,9 @@ tbody tr:hover{background:#f3f4f6}
  </section>
 
  <section id="catalogo">
-  <div class="excl-notice">
-   <strong><i></i> Catálogo Exclusivo para Revendedores</strong>
-   <span>Tabela confidencial B2B · Pedido mínimo 5 motos · Misture modelos livremente</span>
-  </div>
-  <div class="cat-head" style="margin-top:24px">
+  <div class="cat-head" style="margin-top:38px">
    <div>
-    <div class="kick" style="color:#b45309">EXCLUSIVO PARA REVENDEDORES · B2B</div>
+    <div class="kick">EXCLUSIVO PARA REVENDEDORES · B2B</div>
     <h2 class="disp">Tabela & Especificações de Revenda</h2>
     <p>Confira a ficha técnica, diferenciais e preços progressivos de cada modelo exclusivos para lojistas e parceiros.</p>
    </div>
@@ -771,7 +758,6 @@ function render() {
       <div class="ph" onclick="openDet('${esc(p.id)}')">
         <img src="${esc(imgSrc)}" alt="${esc(p.name)}" loading="lazy" decoding="async">
         <div class="badges">
-          <span class="bdg excl">Exclusivo Revenda</span>
           <span class="bdg">${esc(CAT_LABELS[p.cat] || p.cat)}</span>
           ${p.stock === 0 ? `<span class="bdg" style="background:#d10000;color:#fff">Esgotado</span>` : ""}
         </div>
