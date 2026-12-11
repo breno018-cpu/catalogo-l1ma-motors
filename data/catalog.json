@@ -1,6 +1,6 @@
 {
-  "version": 135,
-  "updatedAt": "2026-12-11T16:58:25.386Z",
+  "version": 136,
+  "updatedAt": "2026-12-11T17:01:40.075Z",
   "products": [
     {
       "id": "passion",
@@ -468,7 +468,7 @@
       "readyDelivery": true,
       "badge": "Lançamento",
       "promo": null,
-      "desc": "Estilo scrambler com quadro tubular reforçado, bateria de lítio removível, pneus fat todo-terreno, pedais assistidos com câmbio, freios a disco e suspensão dupla para cidade ou trilha.",
+      "desc": "Motor 750 W com bateria de lítio removível. Estilo scrambler com quadro tubular reforçado, bateria de lítio removível, pneus fat todo-terreno, pedais assistidos com câmbio, freios a disco e suspensão dupla para cidade ou trilha.",
       "img": "goat-kn6",
       "photos": [
         "/assets/goat-kn6-0.jpg",
@@ -484,6 +484,10 @@
         ]
       ],
       "specs": [
+        [
+          "750 W",
+          "Potência do motor"
+        ],
         [
           "Lítio removível",
           "Bateria"
@@ -513,7 +517,7 @@
       "sortOrder": 8,
       "rotation360": null,
       "image": "/assets/goat-kn6-0.jpg",
-      "resalePrice": 6990,
+      "resalePrice": 3990,
       "resaleActive": true
     },
     {
