@@ -1,6 +1,6 @@
 {
-  "version": 136,
-  "updatedAt": "2026-12-11T17:01:40.075Z",
+  "version": 137,
+  "updatedAt": "2026-12-11T17:03:38.465Z",
   "products": [
     {
       "id": "passion",
@@ -75,7 +75,7 @@
       "sortOrder": 1,
       "rotation360": null,
       "image": "/assets/passion-0.jpg",
-      "resalePrice": 7990
+      "resalePrice": 5990
     },
     {
       "id": "quatro-e",
@@ -123,12 +123,8 @@
       ],
       "specs": [
         [
-          "1.000 W",
+          "500 W",
           "Potência do motor"
-        ],
-        [
-          "Lítio",
-          "Bateria"
         ],
         [
           "Até 50 km",
@@ -150,7 +146,7 @@
       "sortOrder": 2,
       "rotation360": null,
       "image": "/assets/quatro-0.jpg",
-      "resalePrice": 3990
+      "resalePrice": 2999
     },
     {
       "id": "toky01",
@@ -452,7 +448,7 @@
       "store_name": "Todas as Lojas",
       "autoSyncStock": true,
       "image": "/assets/foston-gtx-0.jpg",
-      "resalePrice": 7990
+      "resalePrice": 8000
     },
     {
       "id": "goat-kn6",
@@ -517,7 +513,7 @@
       "sortOrder": 8,
       "rotation360": null,
       "image": "/assets/goat-kn6-0.jpg",
-      "resalePrice": 3990,
+      "resalePrice": 3999,
       "resaleActive": true
     },
     {
