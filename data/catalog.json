@@ -1,6 +1,6 @@
 {
-  "version": 132,
-  "updatedAt": "2026-12-11T16:45:47.907Z",
+  "version": 133,
+  "updatedAt": "2026-12-11T16:51:15.282Z",
   "products": [
     {
       "id": "passion",
@@ -453,6 +453,68 @@
       "autoSyncStock": true,
       "image": "/assets/foston-gtx-0.jpg",
       "resalePrice": 7990
+    },
+    {
+      "id": "goat-kn6",
+      "active": true,
+      "cat": "ele",
+      "sub": "Bike Elétrica",
+      "brand": "L1MA MOTORS",
+      "name": "GOAT KN6",
+      "price": 6990,
+      "oldPrice": 7990,
+      "installments": true,
+      "stock": null,
+      "readyDelivery": true,
+      "badge": "Lançamento",
+      "promo": {
+        "label": "R$ 1.000 OFF"
+      },
+      "desc": "Estilo scrambler com quadro tubular reforçado, bateria de lítio removível, pneus fat todo-terreno, pedais assistidos com câmbio, freios a disco e suspensão dupla para cidade ou trilha.",
+      "img": "goat-kn6",
+      "photos": [
+        "/assets/goat-kn6-0.jpg",
+        "/assets/goat-kn6-1.jpg",
+        "/assets/goat-kn6-2.jpg",
+        "/assets/goat-kn6-3.jpg"
+      ],
+      "colors": [
+        [
+          "Prata / Caramelo",
+          "#b8bcc2",
+          0
+        ]
+      ],
+      "specs": [
+        [
+          "Lítio removível",
+          "Bateria"
+        ],
+        [
+          "Full LED",
+          "Farol com grade"
+        ],
+        [
+          "Disco diant. / tras.",
+          "Freios"
+        ],
+        [
+          "Dupla + central",
+          "Suspensão"
+        ]
+      ],
+      "feat": [
+        "Bateria de lítio removível GOAT",
+        "Banco caramelo estilo scrambler",
+        "Farol Full LED com grade protetora",
+        "Pneus fat todo-terreno",
+        "Pedais assistidos com câmbio",
+        "Painel digital no guidão"
+      ],
+      "disc": "A autonomia varia conforme peso, percurso, modo de assistência e condições de uso. Consulte a loja para garantia e disponibilidade.",
+      "sortOrder": 8,
+      "rotation360": null,
+      "image": "/assets/goat-kn6-0.jpg"
     },
     {
       "id": "atv-200",
