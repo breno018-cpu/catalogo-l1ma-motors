@@ -211,62 +211,77 @@ tbody tr:hover{background:#f3f4f6}
 }
 @media (max-width:640px){
   html,body{overflow-x:hidden}
+  button,a,.btn,.btn-mini,.chip,.card-tier{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   .wrap{padding:0 14px}
-  .hd{height:auto;min-height:58px;padding:10px 0;gap:8px}
-  .logo{font-size:17.5px;letter-spacing:-.6px}
-  .logo small{font-size:6.5px;letter-spacing:2.8px;margin-top:2px}
-  .hcta{gap:6px}
-  .hcta .btn{padding:7px 10px;font-size:11.5px;min-height:36px;border-radius:10px}
-  .hero{margin-top:12px;border-radius:20px}
+  .hd{height:auto;min-height:56px;padding:8px 0;gap:6px}
+  .logo{font-size:17px;letter-spacing:-.6px;white-space:nowrap}
+  .logo small{font-size:6.5px;letter-spacing:2.4px;margin-top:2px}
+  .hcta{gap:6px;flex-shrink:0}
+  .hcta .btn{padding:7px 10px;font-size:11.5px;min-height:38px;border-radius:10px;white-space:nowrap}
+  .hero{margin-top:10px;border-radius:20px}
   .slide{grid-template-columns:1fr;min-height:auto}
-  .slide .txt{padding:24px 18px 14px}
-  .slide h1{font-size:34px}
+  .slide .txt{padding:22px 16px 14px}
+  .slide h1{font-size:32px;line-height:0.96}
   .slide p{font-size:13.5px}
   .offer{margin:14px 0;gap:10px}
   .offer .par{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.2);padding-top:10px;width:100%}
-  .hbtns{width:100%}
-  .hbtns .btn{flex:1;justify-content:center;padding:11px 14px;font-size:13px}
-  .slide .vis{padding:8px 18px 46px}
-  .photo-frame{max-width:250px;padding:10px 10px 14px;transform:rotate(-1.5deg)}
-  .hnav{left:18px;bottom:14px}
+  .hbtns{width:100%;gap:8px}
+  .hbtns .btn{flex:1;justify-content:center;padding:11px 12px;font-size:13px;min-height:44px}
+  .slide .vis{padding:8px 16px 44px}
+  .photo-frame{max-width:245px;padding:10px 10px 14px;transform:rotate(-1.5deg)}
+  .hnav{left:50%;transform:translateX(-50%);bottom:14px}
   .trust{grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
   .trust>div{padding:12px;gap:8px;flex-direction:column;align-items:flex-start;border-radius:14px}
   .trust .ico{width:36px;height:36px;flex:0 0 36px}
-  .trust b{font-size:13px}
+  .trust b{font-size:12.5px}
   .tier-strip{padding:14px;margin-top:14px;border-radius:16px}
-  .tier-marks{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:11px}
-  .cat-head{margin:26px auto 14px;gap:12px}
+  .tier-marks{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;font-size:11px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tier-marks::-webkit-scrollbar{display:none}
+  .tier-marks span{flex:0 0 auto;white-space:nowrap}
+  .cat-head{margin:24px auto 14px;gap:12px}
   .filters{width:100%;gap:8px}
+  .chips{overflow-x:auto;flex-wrap:nowrap;width:100%;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;min-height:38px}
   .search{width:100%}
-  .search input{width:100%;font-size:16px}
-  .qty-ctrl input{font-size:16px;width:34px}
+  .search input{width:100%;font-size:16px;min-height:42px}
+  .qty-ctrl button{width:36px;height:38px;font-size:17px}
+  .qty-ctrl input{font-size:16px;width:36px;height:38px}
   .grid{grid-template-columns:1fr;gap:14px}
-  .card-tiers{gap:3px}
-  .card-tier{padding:5px 2px}
-  .card-tier small{font-size:8.5px}
-  .card-tier b{font-size:10px}
+  .card-tiers{gap:3px;font-variant-numeric:tabular-nums}
+  .card-tier{padding:5px 2px;overflow:hidden}
+  .card-tier small{font-size:8.5px;white-space:nowrap}
+  .card-tier b{font-size:10px;white-space:nowrap}
   .card-b2b-actions{gap:6px}
-  .btn-mini{padding:7px 10px;font-size:11.5px}
+  .btn-mini{padding:8px 12px;font-size:12px;min-height:38px}
   .roi-sec{padding:20px 16px;gap:18px;margin-top:22px;border-radius:18px}
   .roi-res{padding:18px}
   .roi-res-grid{grid-template-columns:1fr 1fr;gap:10px}
-  .cta-end.cta-phone{padding:26px 18px;gap:20px;border-radius:20px}
-  .cta-phone-btns .btn{flex:1;justify-content:center}
+  .cta-end.cta-phone{padding:24px 16px;gap:18px;border-radius:20px}
+  .cta-phone-btns .btn{flex:1;justify-content:center;min-height:44px}
   .mini-cart{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
   .mini-cart.open{left:12px;right:12px;width:auto;max-width:none}
-  .mc-list{max-height:36dvh}
-  .m-bg{padding:10px}
-  .m-box{padding:18px 14px;border-radius:22px 0 22px 0;max-height:92dvh}
+  .mc-list{max-height:36dvh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .m-bg{padding:8px;align-items:flex-end}
+  .m-box{padding:18px 14px calc(18px + env(safe-area-inset-bottom));border-radius:22px 0 22px 0;max-height:92dvh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .m-hd h2{font-size:19px}
+  .m-x{width:38px;height:38px}
   .vol-mini{gap:4px}
   .vol-mini div{padding:6px 2px}
   .vol-mini small{font-size:8.5px}
   .vol-mini b{font-size:10.5px}
   .det-actions{grid-template-columns:1fr 1fr}
+  .det-actions .btn{min-height:44px}
   .det-actions .btn:first-child{grid-column:span 2}
-  .det-main{max-height:260px}
+  .det-main{max-height:250px}
   .det-thumbs img{width:52px;height:42px}
-  .rates-grid th,.rates-grid td{padding:7px 8px;font-size:11.5px}
+  .rates-grid th,.rates-grid td{padding:7px 6px;font-size:11.5px}
+}
+@media (max-width:460px){
+  .logo{font-size:15.5px}
+  .logo small{display:none}
+  .hcta .btn{padding:6px 9px;font-size:11px}
+  .rates-grid th:nth-child(3),.rates-grid td:nth-child(3){display:none}
 }
 </style>
 </head>
