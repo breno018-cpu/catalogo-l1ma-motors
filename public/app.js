@@ -23,7 +23,7 @@ const im = (p, i = 0) => {
 };
 
 const CATS = {
-  all: { name: "Todos", ic: "grid", kick: "L1MA MOTORS MULTIMARCAS", title: "L1MA Motors Catálogo Geral", desc: "Linha completa multimarcas de motos elétricas, semi-novos e off-road. Pronta entrega e parcelamento em até 21x no cartão." },
+  all: { name: "Todos", ic: "grid", kick: "L1MA MOTORS MULTIMARCAS", title: "L1MA Motors Catálogo Geral", desc: "Linha completa multimarcas de motos elétricas, off-road e scooter. Pronta entrega e parcelamento em até 21x no cartão." },
   ele: { name: "Elétricas", ic: "zap", kick: "L1MA MOTORS ELÉTRICAS", title: "L1MA Motors Elétricas", desc: "Economia, silêncio e zero combustível. Scooters elétricas, kart, drift e modelos infantis." },
   semi: { name: "Semi-novos", ic: "key", kick: "L1MA MOTORS SEMI-NOVOS", title: "L1MA Motors Semi-novos", desc: "Motos selecionadas e com procedência. Também avaliamos a sua na troca." },
   off: { name: "Off-road", ic: "mountain", kick: "L1MA MOTORS OFF-ROAD", title: "L1MA Motors Off-road", desc: "Quadriciclos e modelos para trilha, fazenda e lazer." },
